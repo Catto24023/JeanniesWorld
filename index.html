@@ -6,198 +6,222 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>A Little Place for You ♡</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
-
 <style>
-* {
-    box-sizing: border-box;
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --night: #10090e;
+    --plum: #21101a;
+    --wine: #a32648;
+    --rose: #ed5878;
+    --blush: #ffb5c2;
+    --cream: #fff2ed;
+    --muted: #ddc4cc;
 }
+
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
     min-height: 100vh;
-    font-family: 'Quicksand', sans-serif;
-    color: #55516b;
-    background-color: #dceafa;
-    background-image: radial-gradient(#b8cce8 1px, transparent 1px);
-    background-size: 22px 22px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--cream);
+    background:
+        radial-gradient(ellipse at 12% 8%, #a51f4b55, transparent 35%),
+        radial-gradient(ellipse at 90% 85%, #8b174333, transparent 38%),
+        var(--night);
     overflow-x: hidden;
 }
 
-button {
-    font-family: inherit;
-    cursor: pointer;
-}
+button { font-family: inherit; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
 
 .page {
     display: none;
     min-height: 100vh;
-    padding: 45px 18px;
+    padding: 55px 18px;
     align-items: center;
     justify-content: center;
 }
 
 .page.active {
     display: flex;
-    animation: appear 0.5s ease;
+    animation: appear .55s ease both;
 }
 
 @keyframes appear {
-    from { opacity: 0; transform: translateY(12px); }
+    from { opacity: 0; transform: translateY(14px); }
     to { opacity: 1; transform: translateY(0); }
 }
 
 .paper {
     position: relative;
-    background: #fffdf7;
+    isolation: isolate;
+    background: linear-gradient(145deg, #351522, #1c0e17 78%);
     width: 100%;
-    max-width: 850px;
-    padding: 45px 35px;
-    border-radius: 5px;
-    box-shadow: 5px 7px 0 #c4d3e8, 0 12px 30px #8da5c455;
+    max-width: 880px;
+    padding: 48px 38px;
+    border-radius: 24px;
+    border: 1px solid #a83c5d;
+    box-shadow: 0 24px 70px #09060988, inset 0 1px #ffffff0b;
     text-align: center;
-    border: 1px solid #f0e9dd;
+    overflow: hidden;
 }
 
-.tape {
+.paper::before {
+    content: "";
     position: absolute;
-    top: -13px;
-    left: 42%;
-    width: 100px;
-    height: 28px;
-    background: #c9bce8;
-    opacity: 0.8;
-    transform: rotate(-4deg);
+    z-index: -1;
+    width: 250px;
+    height: 250px;
+    top: -95px;
+    right: -75px;
+    opacity: .16;
+    transform: rotate(-18deg);
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 260' fill='none'%3E%3Cg stroke='%23e0aab1' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M130 130 Q90 65 37 30 Q82 85 130 130'/%3E%3Cpath d='M130 130 Q115 55 130 12 Q145 72 130 130'/%3E%3Cpath d='M130 130 Q174 61 224 34 Q184 91 130 130'/%3E%3Cpath d='M130 130 Q202 111 248 128 Q185 145 130 130'/%3E%3Cpath d='M130 130 Q181 179 191 235 Q151 195 130 130'/%3E%3Cpath d='M130 130 Q80 186 61 238 Q69 174 130 130'/%3E%3Cpath d='M130 130 Q62 147 12 132 Q80 111 130 130'/%3E%3C/g%3E%3Cg stroke='%23c77c8b' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M130 130 Q100 36 68 9 M130 130 Q130 44 151 5 M130 130 Q185 40 211 15 M130 130 Q225 113 254 105 M130 130 Q206 196 215 250 M130 130 Q84 211 38 253 M130 130 Q37 155 5 165'/%3E%3C/g%3E%3Ccircle cx='130' cy='130' r='5' fill='%23e0aab1'/%3E%3C/svg%3E");
 }
+
+.tape { display: none; }
 
 h1, h2, h3 {
-    font-family: 'Patrick Hand', cursive;
-    font-weight: normal;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 600;
+    letter-spacing: -.035em;
 }
 
 h1 {
     font-size: clamp(2.5rem, 7vw, 4.5rem);
-    color: #9582c3;
-    margin: 8px 0;
+    color: var(--blush);
+    margin: 8px 0 12px;
+    line-height: 1.12;
 }
 
 h2 {
-    color: #9582c3;
-    font-size: 2.5rem;
+    color: var(--blush);
+    font-size: clamp(2rem, 5vw, 2.8rem);
     margin: 5px 0 15px;
 }
 
-p {
-    line-height: 1.8;
-}
+p { line-height: 1.8; }
 
 .subtitle {
-    color: #9991ae;
-    font-size: 0.95rem;
+    color: #e5cbd2;
+    font-size: .98rem;
 }
 
 .sticker {
     font-size: 3rem;
     margin: 12px;
     display: inline-block;
-    animation: bob 3s ease-in-out infinite;
+    filter: drop-shadow(0 5px 14px #f05a7b44);
+    animation: bob 3.5s ease-in-out infinite;
 }
 
 @keyframes bob {
     0%, 100% { transform: translateY(0) rotate(-4deg); }
-    50% { transform: translateY(-9px) rotate(4deg); }
+    50% { transform: translateY(-8px) rotate(4deg); }
 }
 
-.heart {
+/* Floating spider lily petals */
+.petal {
     position: fixed;
+    z-index: 5;
+    top: -30px;
+    width: 9px;
+    height: 19px;
+    border-radius: 100% 0 100% 0;
+    background: linear-gradient(145deg, #ffc0cb, #c52d58);
+    opacity: .58;
     pointer-events: none;
-    font-size: 20px;
-    opacity: 0.6;
-    animation: float 7s linear infinite;
+    animation: drift 13s linear infinite;
 }
 
-@keyframes float {
-    from { transform: translateY(110vh) rotate(0deg); }
-    to { transform: translateY(-15vh) rotate(360deg); }
+.petal:nth-of-type(2n) {
+    width: 7px;
+    height: 15px;
+    opacity: .38;
+}
+
+@keyframes drift {
+    0% { transform: translate3d(0, -5vh, 0) rotate(0deg); }
+    50% { transform: translate3d(35px, 50vh, 0) rotate(190deg); }
+    100% { transform: translate3d(-20px, 110vh, 0) rotate(390deg); }
 }
 
 .enter, .back, .letter-button {
-    border: none;
-    border-radius: 25px;
+    border: 1px solid #ff6c8c88;
+    border-radius: 999px;
     padding: 13px 25px;
-    background: #c9bce8;
-    color: white;
-    font-size: 1rem;
+    background: linear-gradient(135deg, #d83b61, #971b43);
+    color: #fff4f0;
+    font-size: .98rem;
     font-weight: 700;
-    box-shadow: 0 4px 0 #a99acb;
-    transition: 0.2s;
+    box-shadow: 0 6px 18px #09060955, inset 0 1px #ffffff22;
+    transition: transform .2s, filter .2s, box-shadow .2s;
 }
+
+.enter { margin: 8px 0 17px; }
 
 .enter:hover, .back:hover, .letter-button:hover {
     transform: translateY(-3px);
-    background: #b5a5dc;
+    filter: brightness(1.12);
+    box-shadow: 0 9px 22px #09060977;
 }
 
+/* MAIN MENU BOXES — ALL MATCH */
 .menu-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
+    gap: 16px;
     margin-top: 30px;
 }
 
 .menu-box {
+    appearance: none;
+    font: inherit;
     text-decoration: none;
-    color: #625c78;
-    background: #e9e3f7;
-    border: 2px dashed #c1b4df;
-    border-radius: 14px;
+    color: var(--cream);
+    background: linear-gradient(145deg, #5a1b34, #321522);
+    border: 1px solid #d34b70;
+    border-radius: 18px;
     padding: 25px 12px;
-    min-height: 130px;
+    min-height: 140px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    transition: 0.2s;
+    transition: .25s ease;
     font-weight: 700;
-}
-
-.menu-box:nth-child(2) {
-    background: #e1effb;
-    border-color: #b3d2e9;
-}
-
-.menu-box:nth-child(3) {
-    background: #f9e8ef;
-    border-color: #eac4d4;
-}
-
-.menu-box:nth-child(4) {
-    background: #e8f0e5;
-    border-color: #c1d4ba;
+    box-shadow: inset 0 1px #ffffff0a, 0 8px 22px #0a060a33;
 }
 
 .menu-box:hover {
-    transform: rotate(-2deg) scale(1.04);
+    transform: translateY(-5px);
+    border-color: var(--blush);
+    box-shadow: 0 12px 28px #09060966;
 }
 
-.menu-icon {
-    font-size: 2rem;
-}
+.menu-icon { font-size: 2rem; }
 
 .back {
     margin-top: 25px;
-    background: #b9cce7;
-    box-shadow: 0 4px 0 #98b1d2;
+    background: #641b36;
+    border-color: #a83c5d;
+    color: var(--cream);
 }
 
 .note {
-    background: #f3edff;
-    padding: 17px;
-    border-left: 4px solid #b9a9df;
-    border-radius: 5px;
-    margin: 20px auto;
-    max-width: 550px;
+    background: #451626;
+    padding: 18px;
+    border: 1px solid #a83c5d;
+    border-left: 3px solid var(--rose);
+    border-radius: 12px;
+    margin: 22px auto;
+    max-width: 570px;
+    color: #fff0ed;
 }
 
 .memory-grid, .letter-grid {
@@ -208,16 +232,18 @@ p {
 }
 
 .memory-card, .letter {
-    background: #f1edfa;
-    border: 2px dashed #c7b9e4;
-    padding: 20px 12px;
-    border-radius: 12px;
-    min-height: 110px;
+    background: #3a1726;
+    border: 1px solid #a83c5d;
+    padding: 21px 14px;
+    border-radius: 16px;
+    min-height: 115px;
+    color: var(--cream);
+    box-shadow: inset 0 1px #ffffff08;
 }
 
 .memory-card:nth-child(even), .letter:nth-child(even) {
-    background: #e9f3fb;
-    border-color: #b8d2e8;
+    background: #291525;
+    border-color: #97516f;
 }
 
 .memory-doodle {
@@ -226,43 +252,66 @@ p {
 }
 
 .letter {
+    appearance: none;
     cursor: pointer;
-    color: #625c78;
-    font-family: 'Patrick Hand', cursive;
-    font-size: 1.3rem;
-    transition: 0.2s;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    line-height: 1.55;
+    transition: transform .2s, border-color .2s, background .2s;
 }
 
 .letter:hover {
-    transform: rotate(2deg) scale(1.03);
+    transform: translateY(-4px) rotate(-1deg);
+    border-color: var(--blush);
+    background: #641b36;
 }
 
 .letter-display {
     display: none;
-    background: #f8f2ff;
-    border: 2px dashed #c7b9e4;
+    background: #35232d;
+    border: 1px solid #d34b70;
     padding: 25px;
-    border-radius: 12px;
+    border-radius: 16px;
     margin-top: 20px;
     text-align: left;
     white-space: pre-wrap;
+    color: var(--cream);
 }
 
 .letter-display h3 {
     font-size: 2rem;
-    color: #9582c3;
+    color: var(--blush);
     text-align: center;
+    margin-bottom: 12px;
 }
 
 .small {
-    font-size: 0.85rem;
-    color: #9991ae;
+    font-size: .85rem;
+    color: #e5cbd2;
 }
 
 @media (max-width: 520px) {
-    .paper { padding: 35px 20px; }
+    .paper {
+        padding: 38px 20px;
+        border-radius: 19px;
+    }
+
     .menu-grid, .memory-grid, .letter-grid {
         grid-template-columns: 1fr;
+    }
+
+    .paper::before {
+        width: 180px;
+        height: 180px;
+        top: -70px;
+        right: -65px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
     }
 }
 </style>
@@ -270,10 +319,10 @@ p {
 
 <body>
 
-<div class="heart" style="left:8%; animation-delay:0s;">♡</div>
-<div class="heart" style="left:28%; animation-delay:3s;">♥</div>
-<div class="heart" style="left:72%; animation-delay:1s;">♡</div>
-<div class="heart" style="left:90%; animation-delay:4s;">♥</div>
+<div class="petal" style="left:8%; animation-delay:-2s;"></div>
+<div class="petal" style="left:28%; animation-delay:-8s;"></div>
+<div class="petal" style="left:68%; animation-delay:-5s;"></div>
+<div class="petal" style="left:91%; animation-delay:-11s;"></div>
 
 <!-- WELCOME PAGE -->
 <section class="page active" id="homePage">
@@ -281,7 +330,7 @@ p {
         <div class="tape"></div>
         <div class="sticker">🐧</div>
         <h1>A little place for you</h1>
-        <p class="subtitle">a tiny corner of the internet made with love ♡</p>
+        <p class="subtitle">a little world made just for you ♡</p>
 
         <div class="note">
             <p>Hey!! I made you a little website. There's a few things hidden around here, so have a look!</p>
@@ -300,7 +349,7 @@ p {
     <div class="paper">
         <div class="tape"></div>
         <h1>Welcome!!</h1>
-        <p>Where would you like to go?</p>
+        <p>Choose a little place to explore</p>
 
         <div class="menu-grid">
             <a class="menu-box" href="games.html">
@@ -311,7 +360,7 @@ p {
 
             <button class="menu-box" onclick="showPage('artPage')">
                 <span class="menu-icon">🎨</span>
-                Art + Animations
+                Art & Animations
                 <span class="small">little creations</span>
             </button>
 
@@ -334,7 +383,7 @@ p {
 <section class="page" id="artPage">
     <div class="paper">
         <div class="tape"></div>
-        <h2>Art + Animations</h2>
+        <h2>Art & Animations</h2>
         <p>A little collection of things I've made for you!</p>
 
         <div class="memory-grid">
