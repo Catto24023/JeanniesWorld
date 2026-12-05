@@ -4,1020 +4,1214 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Geometry Dash — Crimson Arcade</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<title>Geometry Dash — Scarlet Arcade</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+
 <style>
-:root{
- --night:#10090e;--plum:#21101a;--wine:#a32648;
- --rose:#ed5878;--blush:#ffb5c2;--cream:#fff2ed;
- --muted:#ddc4cc;
+:root {
+  --night:#10090e;
+  --plum:#21101a;
+  --card:#321522;
+  --wine:#a32648;
+  --rose:#ed5878;
+  --blush:#ffb5c2;
+  --cream:#fff2ed;
+  --muted:#ddc4cc;
+  --border:#793047;
 }
-*{box-sizing:border-box}
-body{
- margin:0;min-height:100vh;text-align:center;color:var(--cream);
- background:radial-gradient(ellipse at top,#471629,transparent 55%),var(--night);
- font-family:'DM Sans',sans-serif;
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  min-height:100vh;
+  padding:30px 16px 50px;
+  color:var(--cream);
+  background:
+    radial-gradient(ellipse at 50% 0%, #4b172c 0%, transparent 55%),
+    var(--night);
+  font-family:'DM Sans',sans-serif;
 }
-header{padding:28px 12px 10px}
-h1{
- font:800 clamp(2.5rem,7vw,4.5rem) 'Playfair Display',serif;
- color:var(--blush);margin:0;text-shadow:0 0 25px #ed587866;
+
+button { font:inherit; cursor:pointer; }
+
+.page {
+  width:min(1050px,100%);
+  margin:auto;
 }
-.subtitle{font-size:.75rem;letter-spacing:3px;color:var(--muted);margin-top:8px}
-main{width:min(1000px,94%);margin:20px auto 50px}
-.panel{
- background:linear-gradient(145deg,#321522,#1b0c15);
- border:1px solid #793047;border-radius:20px;padding:22px;
- box-shadow:0 12px 40px #0005;
+
+header { text-align:center; margin-bottom:25px; }
+
+.eyebrow {
+  color:var(--blush);
+  font-size:11px;
+  letter-spacing:4px;
+  text-transform:uppercase;
 }
-h2{font:700 1.8rem 'Playfair Display',serif;color:var(--blush);margin:0 0 8px}
-p{color:var(--muted);line-height:1.6}
-button{
- font-family:inherit;font-weight:800;color:white;cursor:pointer;
- border:1px solid var(--rose);border-radius:12px;padding:12px 19px;
- background:linear-gradient(135deg,#a32648,#641d38);transition:.2s;
- touch-action:none;
+
+h1 {
+  margin:8px 0;
+  font-family:'Playfair Display',serif;
+  font-size:clamp(38px,7vw,65px);
+  color:var(--cream);
 }
-button:hover{transform:translateY(-2px);box-shadow:0 5px 20px #ed587855}
-button:active{transform:scale(.97)}
-button:disabled{opacity:.35;cursor:not-allowed;transform:none}
-.secondary{background:#29121e;border-color:#793047;color:var(--blush)}
-.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:22px 0}
-.level-card{
- background:#1c0e17;border:1px solid #793047;border-radius:15px;
- padding:18px 10px;position:relative;overflow:hidden;
+
+header p { color:var(--muted); margin:0; }
+
+.panel {
+  background:linear-gradient(145deg,#321522,#1d0e17);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:20px;
+  box-shadow:0 15px 45px #0005;
 }
-.level-card.unlocked{border-color:#b94362}
-.level-number{font-size:.7rem;letter-spacing:2px;color:var(--rose)}
-.level-card h3{margin:8px 0;color:var(--cream)}
-.level-card p{font-size:.83rem;min-height:45px;margin:8px 0}
-.difficulty{font-size:.7rem;letter-spacing:1px;color:var(--blush);margin:8px}
-.level-card.locked{opacity:.48}
-.lock-symbol{font-size:1.3rem;margin-bottom:5px}
-.mode-row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:15px}
-.mode-row label{background:#1c0e17;border:1px solid #793047;border-radius:10px;padding:10px 14px;color:var(--muted)}
-input{accent-color:var(--rose)}
-#gameScreen{display:none}
-.game-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.game-info{color:var(--blush);font-weight:800}
-.progress-wrap{height:12px;background:#170b12;border:1px solid #793047;border-radius:20px;overflow:hidden;margin-bottom:12px}
-#progress{width:0;height:100%;background:linear-gradient(90deg,#a32648,#ff9aaf);transition:width .08s}
-.canvas-wrap{border:2px solid #a32648;border-radius:15px;overflow:hidden;background:#140a12;touch-action:none}
-canvas{display:block;width:100%;height:auto;touch-action:none}
-.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:15px}
-#message{min-height:26px;color:var(--blush);font-weight:700;margin-top:14px}
-#modeIndicator{color:var(--rose);font-size:.8rem;font-weight:800;letter-spacing:2px;margin:8px}
-#stats{font-size:.75rem;color:#c99eac}
-footer{font-size:.8rem;color:#9e7886;padding:0 10px 30px}
-@media(max-width:650px){
- .levels{grid-template-columns:repeat(2,1fr)}
- .panel{padding:14px}
+
+.level-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:15px;
 }
-@media(max-width:420px){.levels{grid-template-columns:1fr}}
+
+.level-heading h2 {
+  margin:0;
+  font-family:'Playfair Display',serif;
+  font-size:25px;
+}
+
+.small { color:var(--muted); font-size:13px; }
+
+.level-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-bottom:20px;
+}
+
+.level-card {
+  min-height:100px;
+  padding:14px;
+  text-align:left;
+  color:var(--cream);
+  background:#1b0d15;
+  border:1px solid #633047;
+  border-radius:13px;
+  transition:.2s;
+}
+
+.level-card:hover:not(:disabled) {
+  transform:translateY(-3px);
+  border-color:var(--rose);
+}
+
+.level-card:disabled {
+  opacity:.4;
+  cursor:not-allowed;
+}
+
+.level-card strong {
+  display:block;
+  margin-bottom:5px;
+  font-size:15px;
+}
+
+.level-card span { color:var(--blush); font-size:11px; }
+
+.level-card.selected {
+  background:linear-gradient(145deg,#71304a,#3d1729);
+  border-color:var(--rose);
+}
+
+.game-panel { margin-top:18px; }
+
+.game-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:12px;
+}
+
+.game-top h2 {
+  margin:0;
+  font-family:'Playfair Display',serif;
+}
+
+.stats {
+  display:flex;
+  gap:15px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.stats strong { color:var(--blush); }
+
+.progress-track {
+  height:8px;
+  background:#160b12;
+  border-radius:20px;
+  overflow:hidden;
+  margin-bottom:12px;
+}
+
+.progress-fill {
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,var(--wine),var(--rose),var(--blush));
+  transition:width .1s linear;
+}
+
+canvas {
+  display:block;
+  width:100%;
+  height:auto;
+  background:#170b13;
+  border:1px solid #85405a;
+  border-radius:13px;
+  touch-action:none;
+}
+
+.controls {
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  margin-top:14px;
+}
+
+.control-button {
+  padding:10px 16px;
+  color:var(--cream);
+  background:#512036;
+  border:1px solid #a34461;
+  border-radius:10px;
+  font-weight:700;
+  transition:.2s;
+}
+
+.control-button:hover { background:#79304c; }
+
+.control-button.primary {
+  background:linear-gradient(135deg,#c2385e,#8f2346);
+  border-color:#ed5878;
+}
+
+.control-button:disabled { opacity:.45; cursor:not-allowed; }
+
+.mode-label {
+  margin-top:12px;
+  color:var(--blush);
+  font-size:12px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+.instructions {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+  margin-top:15px;
+}
+
+.overlay {
+  position:fixed;
+  inset:0;
+  z-index:10;
+  display:none;
+  place-items:center;
+  padding:20px;
+  background:#080408dd;
+}
+
+.overlay.show { display:grid; }
+
+.dialog {
+  width:min(420px,100%);
+  padding:30px;
+  text-align:center;
+  background:linear-gradient(145deg,#41192d,#1c0d16);
+  border:1px solid var(--rose);
+  border-radius:20px;
+  box-shadow:0 20px 80px #0009;
+}
+
+.dialog h2 {
+  margin:0 0 10px;
+  font-family:'Playfair Display',serif;
+  font-size:32px;
+}
+
+.dialog p { color:var(--muted); line-height:1.6; }
+
+.dialog .controls { justify-content:center; }
+
+@media(max-width:600px) {
+  .level-grid { grid-template-columns:repeat(2,1fr); }
+  .panel { padding:14px; }
+  .stats { width:100%; }
+}
 </style>
 </head>
+
 <body>
+<div class="page">
 
 <header>
- <h1>Geometry Dash</h1>
- <div class="subtitle">A CRIMSON ARCADE ORIGINAL</div>
+  <div class="eyebrow">Scarlet Arcade • Spider Lily Series</div>
+  <h1>Geometry Dash</h1>
+  <p>Jump, fly and survive the web.</p>
 </header>
 
-<main>
-<section id="menuScreen" class="panel">
- <h2>Choose your level</h2>
- <p>Six levels. New mechanics. Increasing difficulty.</p>
- <div class="levels" id="levelList"></div>
-
- <div class="mode-row">
-  <label><input type="radio" name="mode" value="normal" checked> Normal mode</label>
-  <label><input type="radio" name="mode" value="practice"> Practice mode</label>
- </div>
- <p style="font-size:.8rem">Complete a level to unlock the next one. Your progress is saved.</p>
+<section class="panel">
+  <div class="level-heading">
+    <h2>Choose your level</h2>
+    <span class="small" id="unlockText">1 / 6 unlocked</span>
+  </div>
+  <div class="level-grid" id="levelGrid"></div>
 </section>
 
-<section id="gameScreen" class="panel">
- <div class="game-top">
-  <div class="game-info" id="levelName"></div>
-  <div class="game-info" id="attemptText">Attempt 1</div>
-  <button class="secondary" onclick="backToMenu()">← Levels</button>
- </div>
+<section class="panel game-panel">
+  <div class="game-top">
+    <h2 id="levelTitle">Crimson Beginning</h2>
+    <div class="stats">
+      <span>Attempts: <strong id="attempts">0</strong></span>
+      <span>Progress: <strong id="progressText">0%</strong></span>
+    </div>
+  </div>
 
- <div class="progress-wrap"><div id="progress"></div></div>
- <div id="modeIndicator">CUBE MODE</div>
- <div class="canvas-wrap">
-  <canvas id="game" width="900" height="400"></canvas>
- </div>
- <div id="message">Press SPACE or tap to start!</div>
- <div id="stats">0% complete</div>
+  <div class="progress-track">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
 
- <div class="controls">
-  <button id="jumpButton">HOLD / JUMP</button>
-  <button class="secondary" onclick="restartLevel()">Restart</button>
-  <button class="secondary" onclick="togglePause()" id="pauseButton">Pause</button>
- </div>
+  <canvas id="game" width="960" height="440"></canvas>
 
- <p style="font-size:.8rem">
-  Cube: tap to jump · Rocket: hold to rise, release to descend
- </p>
+  <div class="mode-label" id="modeLabel">Cube mode</div>
+
+  <div class="controls">
+    <button class="control-button primary" id="startButton">Start</button>
+    <button class="control-button" id="restartButton">Restart</button>
+    <button class="control-button" id="practiceButton">Practice: OFF</button>
+    <button class="control-button" id="checkpointButton">Set checkpoint</button>
+  </div>
+
+  <div class="instructions">
+    <strong>Cube:</strong> Press SPACE, click or tap to jump.<br>
+    <strong>Rocket:</strong> Hold SPACE, click or tap to fly up. Release to descend.<br>
+    <strong>Practice:</strong> Use checkpoints to practise difficult sections. Checkpoints also work inside rocket tunnels.
+  </div>
 </section>
-</main>
+</div>
 
-<footer>Made with questionable cube survival skills.</footer>
+<div class="overlay" id="overlay">
+  <div class="dialog">
+    <h2 id="dialogTitle">Level complete!</h2>
+    <p id="dialogText"></p>
+    <div class="controls">
+      <button class="control-button primary" id="dialogMain">Next level</button>
+      <button class="control-button" id="dialogRetry">Retry</button>
+      <button class="control-button" id="dialogMenu">Levels</button>
+    </div>
+  </div>
+</div>
 
 <script>
-const canvas=document.getElementById("game");
-const ctx=canvas.getContext("2d");
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
 
-const W=900,H=400;
-const GROUND=325;
-const SIZE=30;
-const PLAYER_X=165;
+const W = canvas.width;
+const H = canvas.height;
+const GROUND = 370;
+const SIZE = 29;
+const PLAYER_X = 155;
 
-const levels=[
+const levels = [
 {
- name:"Crimson Beginning",
- difficulty:"EASY",
- description:"Learn to jump, land and avoid gaps.",
- speed:5,
- length:3900,
- objects:[
-  {type:"spike",x:850},
-  {type:"spike",x:1150},
-  {type:"platform",x:1450,y:260,w:150,h:18},
-  {type:"spike",x:1770},
-  {type:"block",x:2070,y:285,w:55,h:40},
-  {type:"pit",x:2450,w:100},
-  {type:"platform",x:2670,y:255,w:130,h:18},
-  {type:"double",x:3050},
-  {type:"spike",x:3500}
- ],
- tunnels:[]
+  name:"Crimson Beginning",
+  difficulty:"EASY",
+  speed:5,
+  length:5200,
+  objects:[
+    {type:"spike",x:850},
+    {type:"spike",x:1200},
+    {type:"platform",x:1500,y:270,w:190},
+    {type:"kill",x:1460,w:280},
+    {type:"spike",x:1950},
+    {type:"block",x:2250,y:320,w:55,h:50},
+    {type:"platform",x:2700,y:255,w:190},
+    {type:"kill",x:2660,w:280},
+    {type:"ceiling",x:3150,w:100,h:65},
+    {type:"double",x:3550},
+    {type:"platform",x:3900,y:270,w:160},
+    {type:"kill",x:3870,w:230},
+    {type:"spike",x:4450},
+    {type:"double",x:4800}
+  ],
+  tunnels:[]
 },
 {
- name:"Web of Thorns",
- difficulty:"MEDIUM",
- description:"Your first ceiling spikes and raised platforms.",
- speed:5.3,
- length:4500,
- objects:[
-  {type:"spike",x:900},
-  {type:"ceiling",x:1280,w:100},
-  {type:"platform",x:1650,y:255,w:150,h:18},
-  {type:"double",x:1950},
-  {type:"ceiling",x:2300,w:130},
-  {type:"pit",x:2750,w:110},
-  {type:"platform",x:2970,y:250,w:130,h:18},
-  {type:"block",x:3300,y:285,w:55,h:40},
-  {type:"ceiling",x:3650,w:110},
-  {type:"double",x:4050}
- ],
- tunnels:[]
+  name:"Web of Thorns",
+  difficulty:"MEDIUM",
+  speed:5.3,
+  length:5900,
+  objects:[
+    {type:"spike",x:900},
+    {type:"platform",x:1200,y:270,w:180},
+    {type:"kill",x:1160,w:270},
+    {type:"ceiling",x:1550,w:130,h:75},
+    {type:"double",x:1950},
+    {type:"platform",x:2300,y:245,w:190},
+    {type:"kill",x:2260,w:280},
+    {type:"ceilingDouble",x:2700,w:120,h:90},
+    {type:"spike",x:3150},
+    {type:"block",x:3500,y:315,w:60,h:55},
+    {type:"platform",x:3850,y:260,w:180},
+    {type:"kill",x:3810,w:270},
+    {type:"ceiling",x:4300,w:120,h:75},
+    {type:"double",x:4650},
+    {type:"platform",x:5000,y:245,w:180},
+    {type:"kill",x:4960,w:270},
+    {type:"ceilingDouble",x:5400,w:110,h:80}
+  ],
+  tunnels:[]
 },
 {
- name:"Blood Moon",
- difficulty:"HARD",
- description:"More platforms, tricky jumps and tighter gaps.",
- speed:6,
- length:5100,
- objects:[
-  {type:"double",x:900},
-  {type:"platform",x:1260,y:265,w:110,h:18},
-  {type:"ceiling",x:1550,w:130},
-  {type:"block",x:1900,y:285,w:55,h:40},
-  {type:"pit",x:2250,w:130},
-  {type:"platform",x:2470,y:240,w:130,h:18},
-  {type:"triple",x:2800},
-  {type:"ceiling",x:3200,w:150},
-  {type:"platform",x:3540,y:260,w:160,h:18},
-  {type:"double",x:3900},
-  {type:"block",x:4300,y:285,w:55,h:40},
-  {type:"triple",x:4650}
- ],
- tunnels:[]
+  name:"Blood Moon",
+  difficulty:"MEDIUM+",
+  speed:5.7,
+  length:6500,
+  objects:[
+    {type:"double",x:850},
+    {type:"ceiling",x:1200,w:130,h:80},
+    {type:"platform",x:1550,y:255,w:170},
+    {type:"kill",x:1510,w:260},
+    {type:"spike",x:1950},
+    {type:"ceilingDouble",x:2250,w:120,h:90},
+    {type:"platform",x:2600,y:230,w:190},
+    {type:"kill",x:2560,w:280},
+    {type:"block",x:3000,y:315,w:60,h:55},
+    {type:"double",x:3350},
+    {type:"ceiling",x:3700,w:140,h:90},
+    {type:"platform",x:4050,y:250,w:180},
+    {type:"kill",x:4010,w:270},
+    {type:"ceilingDouble",x:4450,w:120,h:95},
+    {type:"double",x:4850},
+    {type:"platform",x:5200,y:235,w:200},
+    {type:"kill",x:5160,w:290},
+    {type:"spike",x:5700},
+    {type:"ceiling",x:6050,w:130,h:85}
+  ],
+  tunnels:[]
 },
 {
- name:"Flight Risk",
- difficulty:"HARD",
- description:"Your first proper rocket tunnels.",
- speed:6.3,
- length:5300,
- objects:[
-  {type:"double",x:900},
-  {type:"platform",x:1250,y:260,w:130,h:18},
-  {type:"spike",x:1530},
-  {type:"double",x:1800},
-  {type:"platform",x:2200,y:250,w:140,h:18},
-  {type:"spike",x:2600}
- ],
- tunnels:[
-  {start:2950,end:3900,top:85,bottom:260,
-   hazards:[
-    {x:3250,y:85,w:45,h:55},
-    {x:3510,y:205,w:45,h:55},
-    {x:3720,y:85,w:45,h:55}
-   ]}
- ],
- extra:[
-  {type:"triple",x:4200},
-  {type:"ceiling",x:4650,w:130},
-  {type:"double",x:4950}
- ]
+  name:"Flight Risk",
+  difficulty:"HARD",
+  speed:5.8,
+  length:7000,
+  objects:[
+    {type:"spike",x:850},
+    {type:"platform",x:1200,y:260,w:170},
+    {type:"kill",x:1160,w:260},
+    {type:"ceiling",x:1600,w:120,h:85},
+    {type:"double",x:2050},
+    {type:"platform",x:2450,y:250,w:180},
+    {type:"kill",x:2410,w:270},
+    {type:"ceilingDouble",x:2750,w:120,h:90},
+    {type:"spike",x:4200},
+    {type:"double",x:4550}
+  ],
+  tunnels:[
+    {
+      start:3100,end:4100,top:125,bottom:265,
+      hazards:[
+        {x:3400,y:125,w:48,h:65},
+        {x:3650,y:200,w:48,h:65},
+        {x:3890,y:125,w:48,h:65}
+      ]
+    },
+    {
+      start:5100,end:6200,top:115,bottom:260,
+      hazards:[
+        {x:5400,y:190,w:48,h:70},
+        {x:5650,y:115,w:48,h:65},
+        {x:5900,y:190,w:48,h:65}
+      ]
+    }
+  ]
 },
 {
- name:"The Spider's Web",
- difficulty:"VERY HARD",
- description:"Alternating cube and rocket sections.",
- speed:6.8,
- length:5900,
- objects:[
-  {type:"triple",x:900},
-  {type:"platform",x:1280,y:255,w:130,h:18},
-  {type:"ceiling",x:1600,w:140},
-  {type:"pit",x:1980,w:120},
-  {type:"platform",x:2200,y:235,w:140,h:18},
-  {type:"double",x:2580}
- ],
- tunnels:[
-  {start:2900,end:3750,top:90,bottom:255,
-   hazards:[
-    {x:3130,y:90,w:55,h:65},
-    {x:3370,y:190,w:55,h:65},
-    {x:3580,y:90,w:55,h:65}
-   ]},
-  {start:4400,end:5150,top:105,bottom:250,
-   hazards:[
-    {x:4600,y:185,w:55,h:65},
-    {x:4800,y:105,w:55,h:65},
-    {x:5000,y:185,w:55,h:65}
-   ]}
- ],
- extra:[
-  {type:"triple",x:4000},
-  {type:"ceiling",x:5350,w:120},
-  {type:"double",x:5600}
- ]
+  name:"The Spider's Web",
+  difficulty:"HARD+",
+  speed:6.1,
+  length:7900,
+  objects:[
+    {type:"double",x:850},
+    {type:"ceiling",x:1200,w:130,h:90},
+    {type:"platform",x:1550,y:245,w:180},
+    {type:"kill",x:1510,w:270},
+    {type:"ceilingDouble",x:2050,w:120,h:90},
+    {type:"double",x:2450},
+    {type:"platform",x:2800,y:230,w:180},
+    {type:"kill",x:2760,w:270},
+    {type:"ceiling",x:4050,w:140,h:90},
+    {type:"double",x:4450}
+  ],
+  tunnels:[
+    {
+      start:3300,end:4000,top:130,bottom:260,
+      hazards:[
+        {x:3500,y:130,w:45,h:60},
+        {x:3720,y:200,w:45,h:60}
+      ]
+    },
+    {
+      start:5000,end:6100,top:120,bottom:255,
+      hazards:[
+        {x:5250,y:190,w:50,h:65},
+        {x:5500,y:120,w:50,h:65},
+        {x:5750,y:190,w:50,h:65}
+      ]
+    },
+    {
+      start:6550,end:7300,top:135,bottom:265,
+      hazards:[
+        {x:6750,y:135,w:45,h:60},
+        {x:6970,y:200,w:45,h:60}
+      ]
+    }
+  ]
 },
 {
- name:"Scarlet Collapse",
- difficulty:"EXTREME",
- description:"The final test. Long flights and difficult jumps.",
- speed:7.2,
- length:6500,
- objects:[
-  {type:"double",x:900},
-  {type:"platform",x:1220,y:250,w:120,h:18},
-  {type:"triple",x:1550},
-  {type:"ceiling",x:1900,w:140},
-  {type:"pit",x:2250,w:140},
-  {type:"platform",x:2490,y:235,w:130,h:18},
-  {type:"block",x:2800,y:285,w:55,h:40}
- ],
- tunnels:[
-  {start:3150,end:4000,top:95,bottom:250,
-   hazards:[
-    {x:3340,y:95,w:55,h:60},
-    {x:3540,y:190,w:55,h:60},
-    {x:3740,y:95,w:55,h:60},
-    {x:3900,y:190,w:55,h:60}
-   ]},
-  {start:4750,end:5700,top:85,bottom:255,
-   hazards:[
-    {x:4940,y:190,w:55,h:65},
-    {x:5140,y:85,w:55,h:65},
-    {x:5340,y:190,w:55,h:65},
-    {x:5530,y:85,w:55,h:65}
-   ]}
- ],
- extra:[
-  {type:"triple",x:4300},
-  {type:"ceiling",x:5900,w:130},
-  {type:"double",x:6150}
- ]
+  name:"Scarlet Collapse",
+  difficulty:"EXTREME",
+  speed:6.5,
+  length:9000,
+  objects:[
+    {type:"double",x:850},
+    {type:"ceilingDouble",x:1200,w:130,h:95},
+    {type:"platform",x:1550,y:245,w:180},
+    {type:"kill",x:1510,w:270},
+    {type:"ceiling",x:2050,w:140,h:95},
+    {type:"double",x:2450},
+    {type:"platform",x:2800,y:225,w:190},
+    {type:"kill",x:2760,w:280},
+    {type:"ceilingDouble",x:4100,w:120,h:100},
+    {type:"double",x:4500},
+    {type:"platform",x:4900,y:240,w:180},
+    {type:"kill",x:4860,w:270},
+    {type:"ceiling",x:6250,w:140,h:100},
+    {type:"double",x:6650}
+  ],
+  tunnels:[
+    {
+      start:3300,end:4050,top:135,bottom:260,
+      hazards:[
+        {x:3500,y:135,w:48,h:60},
+        {x:3730,y:200,w:48,h:60},
+        {x:3900,y:135,w:45,h:60}
+      ]
+    },
+    {
+      start:5300,end:6200,top:125,bottom:255,
+      hazards:[
+        {x:5500,y:190,w:50,h:65},
+        {x:5730,y:125,w:50,h:65},
+        {x:5960,y:190,w:50,h:65}
+      ]
+    },
+    {
+      start:7100,end:8250,top:130,bottom:260,
+      hazards:[
+        {x:7300,y:130,w:50,h:60},
+        {x:7530,y:195,w:50,h:60},
+        {x:7760,y:130,w:50,h:60},
+        {x:8000,y:195,w:50,h:60}
+      ]
+    }
+  ]
 }
 ];
 
-// Progress is stored in the browser.
-let unlocked=Math.max(1,Math.min(6,
- Number(localStorage.getItem("crimsonUnlocked")||1)
-));
-
 let levelIndex=0;
-let level=null;
+let unlocked=1;
+let attempts=0;
 let distance=0;
-let attempt=1;
-let mode="normal";
 let running=false;
 let paused=false;
-let finished=false;
-let inputHeld=false;
-let animationId=null;
+let practice=false;
 let checkpoint=0;
-let lastMode="cube";
+let holding=false;
+let lastTime=0;
+let animationFrame=0;
+let deathFlash=0;
+let currentMode="cube";
 
-let player={
- y:GROUND-SIZE,
- vy:0,
- grounded:true,
- rotation:0
-};
-
-const gravity=.72;
-const jumpPower=-14.2;
-
-function allObjects(){
- return [...(level.objects||[]),...(level.extra||[])];
-}
-
-function buildMenu(){
- const list=document.getElementById("levelList");
- list.innerHTML="";
-
- levels.forEach((l,i)=>{
-  const isUnlocked=i<unlocked;
-  const card=document.createElement("div");
-  card.className="level-card "+(isUnlocked?"unlocked":"locked");
-
-  card.innerHTML=`
-   <div class="level-number">LEVEL 0${i+1}</div>
-   <div class="lock-symbol">${isUnlocked?"✦":"🔒"}</div>
-   <h3>${l.name}</h3>
-   <p>${l.description}</p>
-   <div class="difficulty">${l.difficulty}</div>
-   <button ${isUnlocked?"":"disabled"}>
-    ${isUnlocked?"PLAY":"LOCKED"}
-   </button>
-  `;
-
-  card.querySelector("button").addEventListener("click",()=>{
-   if(isUnlocked)chooseLevel(i);
-  });
-
-  list.appendChild(card);
- });
-}
-
-buildMenu();
-
-function chooseLevel(i){
- levelIndex=i;
- mode=document.querySelector('input[name="mode"]:checked').value;
-
- document.getElementById("menuScreen").style.display="none";
- document.getElementById("gameScreen").style.display="block";
-
- startLevel();
-}
-
-function startLevel(){
- level=levels[levelIndex];
-
- distance=0;
- attempt=1;
- checkpoint=0;
- running=false;
- paused=false;
- finished=false;
- inputHeld=false;
- lastMode="cube";
-
- resetPlayer();
-
- document.getElementById("levelName").textContent=level.name;
- document.getElementById("attemptText").textContent="Attempt 1";
- document.getElementById("progress").style.width="0%";
- document.getElementById("message").textContent="Press SPACE or tap to start!";
- document.getElementById("stats").textContent="0% complete";
- document.getElementById("pauseButton").textContent="Pause";
-
- updateMode();
- draw();
-}
-
-function resetPlayer(){
- player={
+const player={
   y:GROUND-SIZE,
   vy:0,
   grounded:true,
   rotation:0
- };
-}
+};
 
-function currentTunnel(){
- const worldX=distance+PLAYER_X;
+const $ = id => document.getElementById(id);
 
- return (level.tunnels||[]).find(t=>
-  worldX>=t.start&&worldX<t.end
- )||null;
-}
-
-function currentMode(){
- return currentTunnel()?"rocket":"cube";
-}
-
-function resetForTunnelEntry(){
- const tunnel=currentTunnel();
- if(!tunnel)return;
-
- player.y=Math.max(
-  tunnel.top+12,
-  Math.min(tunnel.bottom-SIZE-12,player.y)
- );
- player.vy=0;
- player.grounded=false;
-}
-
-function updateMode(){
- const newMode=currentMode();
-
- document.getElementById("modeIndicator").textContent=
-  newMode==="rocket"?"ROCKET MODE — HOLD TO RISE":"CUBE MODE — TAP TO JUMP";
-
- if(newMode!==lastMode){
-  if(newMode==="rocket")resetForTunnelEntry();
-  lastMode=newMode;
- }
-}
-
-function press(){
- if(document.getElementById("gameScreen").style.display==="none")return;
- if(finished||paused)return;
-
- if(!running){
-  running=true;
-  document.getElementById("message").textContent="";
-  gameLoop();
- }
-
- if(currentMode()==="cube"&&!inputHeld&&player.grounded){
-  player.vy=jumpPower;
-  player.grounded=false;
- }
-
- inputHeld=true;
-}
-
-function release(){
- inputHeld=false;
-}
-
-document.addEventListener("keydown",e=>{
- if(["Space","ArrowUp","KeyW"].includes(e.code)){
-  e.preventDefault();
-  if(!e.repeat)press();
- }
-});
-
-document.addEventListener("keyup",e=>{
- if(["Space","ArrowUp","KeyW"].includes(e.code))release();
-});
-
-window.addEventListener("blur",release);
-
-canvas.addEventListener("pointerdown",e=>{
- e.preventDefault();
- press();
-});
-window.addEventListener("pointerup",release);
-window.addEventListener("pointercancel",release);
-
-const jumpButton=document.getElementById("jumpButton");
-
-jumpButton.addEventListener("pointerdown",e=>{
- e.preventDefault();
- press();
-});
-jumpButton.addEventListener("pointerup",release);
-jumpButton.addEventListener("pointerleave",release);
-jumpButton.addEventListener("pointercancel",release);
-
-function overlaps(ax,ay,aw,ah,bx,by,bw,bh){
- return ax<bx+bw&&ax+aw>bx&&ay<by+bh&&ay+ah>by;
-}
-
-function isOverPit(worldX){
- return allObjects().some(o=>
-  o.type==="pit"&&
-  worldX+SIZE*.7>o.x&&
-  worldX+SIZE*.3<o.x+o.w
- );
-}
-
-function updateCube(){
- const oldY=player.y;
- const oldBottom=oldY+SIZE;
-
- player.vy+=gravity;
- player.y+=player.vy;
-
- player.grounded=false;
-
- const worldX=distance+PLAYER_X;
-
- // Landing on raised platforms and solid blocks.
- for(const o of allObjects()){
-  if(o.type!=="platform"&&o.type!=="block")continue;
-
-  const height=o.h||18;
-  const width=o.w||100;
-  const top=o.y;
-
-  const horizontal=worldX+SIZE>o.x&&worldX<o.x+width;
-
-  if(horizontal&&player.vy>=0&&oldBottom<=top+5&&player.y+SIZE>=top){
-   player.y=top-SIZE;
-   player.vy=0;
-   player.grounded=true;
+function loadProgress() {
+  try {
+    unlocked=Math.max(1,Math.min(6,Number(localStorage.getItem("crimsonUnlocked"))||1));
+  } catch(e) {
+    unlocked=1;
   }
+}
 
-  // Bump the underside of solid blocks.
-  if(o.type==="block"&&horizontal&&player.vy<0&&
-     oldY>=top+height&&player.y<top+height){
-   player.y=top+height;
-   player.vy=0;
-  }
- }
+function saveProgress() {
+  try {
+    localStorage.setItem("crimsonUnlocked",String(unlocked));
+  } catch(e) {}
+}
 
- // Ground collision, except when the player is over a pit.
- if(!isOverPit(worldX+SIZE/2)&&player.y+SIZE>=GROUND){
+function currentLevel() { return levels[levelIndex]; }
+
+function currentTunnelAt(worldX) {
+  return currentLevel().tunnels.find(t=>worldX>=t.start&&worldX<t.end);
+}
+
+function worldX() { return distance+PLAYER_X; }
+
+function overlaps(ax,ay,aw,ah,bx,by,bw,bh) {
+  return ax<bx+bw && ax+aw>bx && ay<by+bh && ay+ah>by;
+}
+
+function makeLevelCards() {
+  const grid=$("levelGrid");
+  grid.innerHTML="";
+
+  levels.forEach((level,i)=>{
+    const button=document.createElement("button");
+    button.className="level-card"+(i===levelIndex?" selected":"");
+    button.disabled=i+1>unlocked;
+    button.innerHTML=`
+      <strong>${i+1}. ${level.name}</strong>
+      <span>${i+1>unlocked?"🔒 LOCKED":level.difficulty}</span>
+    `;
+    button.addEventListener("click",()=>selectLevel(i));
+    grid.appendChild(button);
+  });
+
+  $("unlockText").textContent=`${unlocked} / 6 unlocked`;
+}
+
+function selectLevel(index) {
+  if(index+1>unlocked) return;
+  levelIndex=index;
+  attempts=0;
+  checkpoint=0;
+  practice=false;
+  $("practiceButton").textContent="Practice: OFF";
+  makeLevelCards();
+  resetGame();
+}
+
+function resetPlayer() {
   player.y=GROUND-SIZE;
   player.vy=0;
   player.grounded=true;
- }
-
- player.rotation+=player.grounded?0:.12;
- if(player.grounded){
-  player.rotation=Math.round(player.rotation/(Math.PI/2))*(Math.PI/2);
- }
+  player.rotation=0;
+  holding=false;
+  currentMode="cube";
 }
 
-function updateRocket(){
- const tunnel=currentTunnel();
- if(!tunnel)return;
-
- // Hold to rise. Release to descend.
- player.vy+=inputHeld?-.62:.55;
- player.vy=Math.max(-6.5,Math.min(6.5,player.vy));
- player.y+=player.vy;
-
- player.grounded=false;
- player.rotation=Math.max(-.35,Math.min(.35,player.vy*.055));
-}
-
-function collisionCheck(){
- const worldX=distance+PLAYER_X;
- const left=worldX+4;
- const right=worldX+SIZE-4;
- const top=player.y+4;
- const bottom=player.y+SIZE-4;
-
- // Falling into a gap.
- if(player.y>H+35)return true;
-
- // Ground spikes, ceiling spikes and solid blocks.
- for(const o of allObjects()){
-  if(o.type==="spike"||o.type==="double"||o.type==="triple"){
-   const count=o.type==="triple"?3:o.type==="double"?2:1;
-
-   for(let i=0;i<count;i++){
-    const sx=o.x+i*36;
-    if(overlaps(left,top,right-left,bottom-top,sx+5,GROUND-32,26,32)){
-     return true;
-    }
-   }
-  }
-
-  if(o.type==="ceiling"){
-   // Hanging spikes. Running underneath is safe;
-   // jumping too high into them is not.
-   if(overlaps(left,top,right-left,bottom-top,o.x,0,o.w,145)){
-    return true;
-   }
-  }
-
-  if(o.type==="block"){
-   if(overlaps(left,top,right-left,bottom-top,o.x,o.y,o.w,o.h||40)){
-    // A player standing on top of a block is safe.
-    if(Math.abs(bottom-o.y)<5&&player.vy>=0)continue;
-    return true;
-   }
-  }
- }
-
- // Rocket tunnel walls and internal hazards.
- const tunnel=currentTunnel();
-
- if(tunnel){
-  if(top<tunnel.top||bottom>tunnel.bottom)return true;
-
-  for(const h of tunnel.hazards){
-   if(overlaps(left,top,right-left,bottom-top,h.x,h.y,h.w,h.h)){
-    return true;
-   }
-  }
- }
-
- return false;
-}
-
-function gameLoop(){
- if(!running||paused||finished)return;
-
- const oldMode=currentMode();
- distance+=level.speed;
- updateMode();
-
- if(currentMode()==="rocket"){
-  updateRocket();
- }else{
-  updateCube();
- }
-
- if(collisionCheck()){
-  crash();
-  return;
- }
-
- if(mode==="practice"&&distance>=checkpoint+900){
-  checkpoint=Math.min(distance,level.length-100);
- }
-
- const percent=Math.min(100,Math.floor(distance/level.length*100));
-
- document.getElementById("progress").style.width=percent+"%";
- document.getElementById("stats").textContent=percent+"% complete";
-
- if(distance>=level.length){
-  win();
-  return;
- }
-
- draw();
- animationId=requestAnimationFrame(gameLoop);
-}
-
-function crash(){
- running=false;
- attempt++;
- inputHeld=false;
-
- document.getElementById("attemptText").textContent="Attempt "+attempt;
-
- if(mode==="practice"){
-  distance=checkpoint;
-  resetPlayer();
-  lastMode="cube";
-  updateMode();
-  document.getElementById("message").textContent="Checkpoint reached! Press to continue.";
- }else{
+function resetGame() {
+  running=false;
+  paused=false;
   distance=0;
+  checkpoint=0;
   resetPlayer();
-  lastMode="cube";
+  $("levelTitle").textContent=currentLevel().name;
+  $("attempts").textContent=attempts;
+  $("progressText").textContent="0%";
+  $("progressFill").style.width="0%";
+  $("startButton").textContent="Start";
+  $("overlay").classList.remove("show");
+  $("modeLabel").textContent="Cube mode";
+  draw();
+}
+
+function startGame() {
+  if(running) return;
+  if(distance>=currentLevel().length) distance=0;
+
+  attempts++;
+  $("attempts").textContent=attempts;
+  running=true;
+  paused=false;
+  $("startButton").textContent="Pause";
+  lastTime=performance.now();
+  cancelAnimationFrame(animationFrame);
+  animationFrame=requestAnimationFrame(gameLoop);
+}
+
+function togglePause() {
+  if(!running&&!paused) return;
+
+  if(running) {
+    running=false;
+    paused=true;
+    holding=false;
+    $("startButton").textContent="Resume";
+  } else {
+    paused=false;
+    running=true;
+    $("startButton").textContent="Pause";
+    lastTime=performance.now();
+    animationFrame=requestAnimationFrame(gameLoop);
+  }
+}
+
+function jumpOrStart() {
+  if($("overlay").classList.contains("show")) return;
+
+  if(!running&&!paused) {
+    startGame();
+  } else if(paused) {
+    togglePause();
+  }
+
+  if(currentMode==="cube"&&player.grounded&&running) {
+    player.vy=-12.2;
+    player.grounded=false;
+  }
+}
+
+function setHolding(value) {
+  if(value && !running && !paused) {
+    startGame();
+  }
+  if(paused) togglePause();
+  holding=value;
+}
+
+function updateMode() {
+  const tunnel=currentTunnelAt(worldX());
+
+  if(tunnel && currentMode!=="rocket") {
+    currentMode="rocket";
+    player.vy=0;
+    player.y=(tunnel.top+tunnel.bottom)/2-SIZE/2;
+    player.grounded=false;
+  }
+
+  if(!tunnel && currentMode==="rocket") {
+    currentMode="cube";
+    player.vy=0;
+    player.y=GROUND-SIZE;
+    player.grounded=true;
+  }
+
+  $("modeLabel").textContent=currentMode==="rocket"
+    ?"🚀 Rocket mode — hold to rise, release to descend"
+    :"◆ Cube mode — press to jump";
+}
+
+function objectsNear() {
+  return currentLevel().objects.filter(o=>{
+    const sx=o.x-distance;
+    return sx>-150&&sx<W+150;
+  });
+}
+
+function updateCube(dt) {
+  const oldY=player.y;
+  const oldBottom=oldY+SIZE;
+
+  player.vy+=0.62*dt;
+  player.y+=player.vy*dt;
+  player.grounded=false;
+
+  const px=PLAYER_X;
+  const nextBottom=player.y+SIZE;
+
+  // Land on raised platforms and blocks.
+  for(const o of currentLevel().objects) {
+    if(o.type!=="platform"&&o.type!=="block") continue;
+
+    const sx=o.x-distance;
+    const top=o.y;
+    const width=o.w||100;
+    const height=o.h||18;
+
+    if(px+SIZE>sx&&px<sx+width) {
+      if(player.vy>=0&&oldBottom<=top+7&&nextBottom>=top) {
+        player.y=top-SIZE;
+        player.vy=0;
+        player.grounded=true;
+      } else if(o.type==="block"&&
+        overlaps(px,player.y,SIZE,SIZE,sx,top,width,height)) {
+        if(oldBottom<=top+8&&player.vy>=0) {
+          player.y=top-SIZE;
+          player.vy=0;
+          player.grounded=true;
+        } else {
+          die();
+          return;
+        }
+      }
+    }
+  }
+
+  // Floor and pit behaviour.
+  if(player.y+SIZE>=GROUND) {
+    player.y=GROUND-SIZE;
+    player.vy=0;
+    player.grounded=true;
+
+    const wx=worldX();
+    const floorHazard=currentLevel().objects.some(o=>
+      (o.type==="kill"||o.type==="pit")&&
+      wx+SIZE*.7>o.x&&wx+SIZE*.3<o.x+o.w
+    );
+
+    if(floorHazard) {
+      die();
+      return;
+    }
+  }
+
+  // Spikes on the floor.
+  for(const o of objectsNear()) {
+    const sx=o.x-distance;
+
+    if(o.type==="spike"||o.type==="double") {
+      const count=o.type==="double"?2:1;
+      for(let i=0;i<count;i++) {
+        const x=sx+i*27;
+        if(overlaps(px+5,player.y+5,SIZE-10,SIZE-5,x+5,GROUND-34,23,34)) {
+          die();
+          return;
+        }
+      }
+    }
+
+    // Ceiling hazards.
+    if(o.type==="ceiling"||o.type==="ceilingDouble") {
+      const width=o.w||110;
+      const height=o.h||75;
+      const count=o.type==="ceilingDouble"?2:1;
+      for(let i=0;i<count;i++) {
+        const x=sx+i*30;
+        if(overlaps(px+5,player.y+3,SIZE-10,SIZE-5,x,0,width/count,height)) {
+          die();
+          return;
+        }
+      }
+    }
+  }
+
+  if(player.grounded) {
+    player.rotation=Math.round(player.rotation/(Math.PI/2))*(Math.PI/2);
+  } else {
+    player.rotation+=0.12*dt;
+  }
+}
+
+function updateRocket(dt) {
+  const tunnel=currentTunnelAt(worldX());
+  if(!tunnel) return;
+
+  // Gentle, responsive rocket controls.
+  const thrust=holding?-0.34:0.34;
+  player.vy+=thrust*dt;
+  player.vy=Math.max(-4.6,Math.min(4.6,player.vy));
+  player.y+=player.vy*dt;
+
+  // A little breathing room at the tunnel edges.
+  const safeTop=tunnel.top+5;
+  const safeBottom=tunnel.bottom-SIZE-5;
+
+  if(player.y<safeTop||player.y>safeBottom) {
+    die();
+    return;
+  }
+
+  // Tunnel barriers.
+  for(const h of tunnel.hazards) {
+    const sx=h.x-distance;
+    if(overlaps(PLAYER_X+4,player.y+4,SIZE-8,SIZE-8,sx,h.y,h.w,h.h)) {
+      die();
+      return;
+    }
+  }
+}
+
+function update(dt) {
+  const level=currentLevel();
+  distance+=level.speed*dt;
+
   updateMode();
-  document.getElementById("message").textContent="CRASH! Press to try again.";
- }
 
- draw();
+  if(currentMode==="cube") updateCube(dt);
+  else updateRocket(dt);
+
+  if(!running) return;
+
+  const percent=Math.min(100,Math.floor(distance/level.length*100));
+  $("progressText").textContent=percent+"%";
+  $("progressFill").style.width=percent+"%";
+
+  if(distance>=level.length) winLevel();
 }
 
-function win(){
- running=false;
- finished=true;
- inputHeld=false;
+function die() {
+  if(!running) return;
 
- document.getElementById("progress").style.width="100%";
- document.getElementById("stats").textContent="100% complete";
+  running=false;
+  holding=false;
+  deathFlash=12;
+  $("startButton").textContent="Retry";
 
- if(levelIndex+1>unlocked&&unlocked<6){
-  unlocked=levelIndex+2;
-  localStorage.setItem("crimsonUnlocked",String(unlocked));
- }
-
- buildMenu();
-
- document.getElementById("message").textContent=
-  "✦ LEVEL COMPLETE! "+level.name+" conquered! ✦";
-
- draw();
-}
-
-function restartLevel(){
- cancelAnimationFrame(animationId);
- startLevel();
-}
-
-function togglePause(){
- if(finished)return;
-
- if(!running&&!paused)return;
-
- paused=!paused;
- inputHeld=false;
-
- document.getElementById("pauseButton").textContent=
-  paused?"Resume":"Pause";
-
- document.getElementById("message").textContent=
-  paused?"Paused":"";
-
- if(!paused)gameLoop();
-}
-
-function backToMenu(){
- running=false;
- paused=false;
- finished=false;
- inputHeld=false;
-
- cancelAnimationFrame(animationId);
-
- document.getElementById("gameScreen").style.display="none";
- document.getElementById("menuScreen").style.display="block";
-
- buildMenu();
-}
-
-// ---------- DRAWING ----------
-
-function drawBackground(){
- const gradient=ctx.createLinearGradient(0,0,0,H);
- gradient.addColorStop(0,"#28101f");
- gradient.addColorStop(1,"#10090e");
-
- ctx.fillStyle=gradient;
- ctx.fillRect(0,0,W,H);
-
- for(let i=0;i<65;i++){
-  const x=((i*173-distance*.18)%W+W)%W;
-  const y=(i*79)%250;
-
-  ctx.fillStyle=i%3===0?"#ffb5c2":"#793047";
-  ctx.globalAlpha=.3+(i%4)*.12;
-  ctx.fillRect(x,y,3,3);
- }
-
- ctx.globalAlpha=1;
-
- ctx.strokeStyle="#793047";
- ctx.globalAlpha=.2;
-
- for(let i=0;i<6;i++){
-  const x=(i*220-distance*.35)%W;
-  ctx.beginPath();
-  ctx.moveTo(x,0);
-  ctx.lineTo(x+120,150);
-  ctx.stroke();
- }
-
- ctx.globalAlpha=1;
-
- ctx.fillStyle="#321522";
- ctx.fillRect(0,GROUND,W,H-GROUND);
-
- ctx.fillStyle="#ed5878";
- ctx.fillRect(0,GROUND,W,3);
-
- ctx.strokeStyle="#793047";
- ctx.globalAlpha=.5;
-
- for(let x=-(distance*.8%40);x<W;x+=40){
-  ctx.beginPath();
-  ctx.moveTo(x,GROUND+10);
-  ctx.lineTo(x+22,H);
-  ctx.stroke();
- }
-
- ctx.globalAlpha=1;
-}
-
-function drawTunnel(){
- const tunnel=currentTunnel();
- if(!tunnel)return;
-
- ctx.fillStyle="#080509";
- ctx.fillRect(0,0,W,tunnel.top);
- ctx.fillRect(0,tunnel.bottom,W,H-tunnel.bottom);
-
- ctx.fillStyle="#a32648";
- ctx.fillRect(0,tunnel.top-5,W,5);
- ctx.fillRect(0,tunnel.bottom,W,5);
-
- // Small glowing tunnel markings.
- ctx.strokeStyle="#ed5878";
- ctx.globalAlpha=.35;
- ctx.lineWidth=2;
-
- for(let x=-(distance%65);x<W;x+=65){
-  ctx.beginPath();
-  ctx.moveTo(x,tunnel.top);
-  ctx.lineTo(x+20,tunnel.top+12);
-  ctx.moveTo(x,tunnel.bottom);
-  ctx.lineTo(x+20,tunnel.bottom-12);
-  ctx.stroke();
- }
-
- ctx.globalAlpha=1;
-}
-
-function drawLily(x,y,s){
- ctx.save();
- ctx.translate(x,y);
- ctx.scale(s,s);
- ctx.strokeStyle="#ed5878";
- ctx.lineWidth=2;
- ctx.globalAlpha=.6;
-
- for(let i=0;i<6;i++){
-  ctx.save();
-  ctx.rotate(i*Math.PI/3);
-  ctx.beginPath();
-  ctx.moveTo(0,0);
-  ctx.quadraticCurveTo(18,-28,3,-54);
-  ctx.stroke();
-  ctx.restore();
- }
-
- ctx.restore();
- ctx.globalAlpha=1;
-}
-
-function drawObjects(){
- for(const o of allObjects()){
-  const x=o.x-distance;
-
-  if(x<-180||x>W+180)continue;
-
-  if(o.type==="pit"){
-   ctx.fillStyle="#080509";
-   ctx.fillRect(x,GROUND,o.w,H-GROUND);
-   ctx.strokeStyle="#ed5878";
-   ctx.strokeRect(x,GROUND,o.w,3);
-   continue;
+  if(practice) {
+    distance=checkpoint;
+    resetPlayer();
+    draw();
+    $("modeLabel").textContent="Practice mode — checkpoint restored";
+  } else {
+    $("modeLabel").textContent="You crashed! Try again.";
   }
 
-  if(o.type==="platform"||o.type==="block"){
-   const h=o.h||18;
+  draw();
+}
 
-   ctx.fillStyle=o.type==="block"?"#a32648":"#65213b";
-   ctx.fillRect(x,o.y,o.w,h);
+function winLevel() {
+  running=false;
+  holding=false;
 
-   ctx.fillStyle="#ffb5c2";
-   ctx.fillRect(x,o.y,o.w,4);
-
-   ctx.strokeStyle="#ed5878";
-   ctx.strokeRect(x,o.y,o.w,h);
-
-   // Decorative glowing squares.
-   for(let i=12;i<o.w-5;i+=25){
-    ctx.fillStyle="#ed5878";
-    ctx.globalAlpha=.5;
-    ctx.fillRect(x+i,o.y+8,5,5);
-   }
-   ctx.globalAlpha=1;
-   continue;
+  if(levelIndex+1>=unlocked&&unlocked<6) {
+    unlocked=levelIndex+2;
+    saveProgress();
   }
 
-  if(o.type==="ceiling"){
-   ctx.fillStyle="#ed5878";
+  makeLevelCards();
 
-   for(let sx=x;sx<x+o.w;sx+=35){
+  $("dialogTitle").textContent="Level complete!";
+  $("dialogText").textContent=
+    levelIndex===5
+      ?"You conquered all six levels. The Scarlet Collapse is over."
+      :`You completed ${currentLevel().name}. The next level is now unlocked!`;
+
+  $("dialogMain").textContent=levelIndex===5?"Play again":"Next level";
+  $("dialogMain").onclick=()=>{
+    $("overlay").classList.remove("show");
+    if(levelIndex<5) selectLevel(levelIndex+1);
+    else resetGame();
+  };
+
+  $("dialogRetry").onclick=()=>{
+    $("overlay").classList.remove("show");
+    resetGame();
+    startGame();
+  };
+
+  $("dialogMenu").onclick=()=>{
+    $("overlay").classList.remove("show");
+    resetGame();
+  };
+
+  $("overlay").classList.add("show");
+  $("startButton").textContent="Level complete";
+}
+
+function setCheckpoint() {
+  if(!practice) {
+    $("modeLabel").textContent="Turn on Practice mode to set checkpoints.";
+    return;
+  }
+
+  checkpoint=distance;
+  $("modeLabel").textContent="Checkpoint saved!";
+}
+
+function togglePractice() {
+  practice=!practice;
+  checkpoint=0;
+  $("practiceButton").textContent=practice?"Practice: ON":"Practice: OFF";
+  $("modeLabel").textContent=practice
+    ?"Practice mode enabled — checkpoints are available"
+    :"Practice mode disabled";
+}
+
+function drawBackground() {
+  ctx.fillStyle="#170b13";
+  ctx.fillRect(0,0,W,H);
+
+  // Soft background glow.
+  const glow=ctx.createRadialGradient(470,150,20,470,150,450);
+  glow.addColorStop(0,"#63213b55");
+  glow.addColorStop(1,"#170b1300");
+  ctx.fillStyle=glow;
+  ctx.fillRect(0,0,W,H);
+
+  // Stars and tiny petals.
+  for(let i=0;i<45;i++) {
+    const x=((i*137-distance*.18)%W+W)%W;
+    const y=25+(i*71)%260;
+    ctx.fillStyle=i%4===0?"#ed5878":"#8d4059";
+    ctx.globalAlpha=.3+(i%3)*.15;
     ctx.beginPath();
-    ctx.moveTo(sx,0);
-    ctx.lineTo(sx+17,145);
-    ctx.lineTo(sx+34,0);
+    ctx.arc(x,y,i%3===0?2:1,0,Math.PI*2);
+    ctx.fill();
+  }
+  ctx.globalAlpha=1;
+}
+
+function drawGround() {
+  ctx.fillStyle="#351322";
+  ctx.fillRect(0,GROUND,W,H-GROUND);
+
+  ctx.fillStyle="#a32648";
+  ctx.fillRect(0,GROUND,W,4);
+
+  ctx.strokeStyle="#6f2944";
+  ctx.lineWidth=1;
+  for(let x=-(distance%45);x<W;x+=45) {
+    ctx.beginPath();
+    ctx.moveTo(x,GROUND+18);
+    ctx.lineTo(x-25, H);
+    ctx.stroke();
+  }
+}
+
+function drawSpike(x,y,width,height,up=true) {
+  ctx.fillStyle="#ed5878";
+  ctx.beginPath();
+
+  if(up) {
+    ctx.moveTo(x,y+height);
+    ctx.lineTo(x+width/2,y);
+    ctx.lineTo(x+width,y+height);
+  } else {
+    ctx.moveTo(x,y);
+    ctx.lineTo(x+width/2,y+height);
+    ctx.lineTo(x+width,y);
+  }
+
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle="#ffb5c2";
+  ctx.lineWidth=1.5;
+  ctx.stroke();
+}
+
+function drawTunnel(tunnel) {
+  const sx=tunnel.start-distance;
+  const ex=tunnel.end-distance;
+
+  ctx.fillStyle="#09050a99";
+  ctx.fillRect(sx,0,ex-sx,tunnel.top);
+  ctx.fillRect(sx,tunnel.bottom,ex-sx,H-tunnel.bottom);
+
+  ctx.fillStyle="#a32648";
+  ctx.fillRect(sx,tunnel.top,ex-sx,4);
+  ctx.fillRect(sx,tunnel.bottom-4,ex-sx,4);
+
+  // Tunnel hazard blocks.
+  for(const h of tunnel.hazards) {
+    const x=h.x-distance;
+    ctx.fillStyle="#ed5878";
+    ctx.fillRect(x,h.y,h.w,h.h);
+    ctx.fillStyle="#ffb5c2";
+    ctx.fillRect(x+5,h.y+5,h.w-10,4);
+  }
+}
+
+function drawObjects() {
+  for(const o of currentLevel().objects) {
+    const x=o.x-distance;
+    if(x<-200||x>W+200) continue;
+
+    if(o.type==="spike"||o.type==="double") {
+      const count=o.type==="double"?2:1;
+      for(let i=0;i<count;i++) drawSpike(x+i*27,GROUND-34,28,34,true);
+    }
+
+    if(o.type==="ceiling"||o.type==="ceilingDouble") {
+      const width=o.w||110;
+      const height=o.h||75;
+      const count=o.type==="ceilingDouble"?2:1;
+      for(let i=0;i<count;i++) {
+        drawSpike(x+i*(width/count),0,width/count,height,false);
+      }
+    }
+
+    if(o.type==="kill"||o.type==="pit") {
+      ctx.fillStyle="#080509";
+      ctx.fillRect(x,GROUND,o.w, H-GROUND);
+
+      for(let sx=x;sx<x+o.w;sx+=23) {
+        drawSpike(sx,GROUND-12,23,12,true);
+      }
+    }
+
+    if(o.type==="platform") {
+      ctx.fillStyle="#792b49";
+      ctx.fillRect(x,o.y,o.w,18);
+      ctx.fillStyle="#ed5878";
+      ctx.fillRect(x,o.y,o.w,5);
+      ctx.fillStyle="#ffb5c2";
+      ctx.fillRect(x+8,o.y+6,Math.max(0,o.w-16),2);
+    }
+
+    if(o.type==="block") {
+      ctx.fillStyle="#8f294c";
+      ctx.fillRect(x,o.y,o.w,o.h);
+      ctx.strokeStyle="#ff9db4";
+      ctx.lineWidth=2;
+      ctx.strokeRect(x,o.y,o.w,o.h);
+      ctx.fillStyle="#ed5878";
+      ctx.fillRect(x+7,o.y+7,o.w-14,5);
+    }
+  }
+}
+
+function drawPlayer() {
+  ctx.save();
+  ctx.translate(PLAYER_X+SIZE/2,player.y+SIZE/2);
+
+  if(currentMode==="rocket") {
+    // Original little rocket.
+    ctx.rotate(0);
+    ctx.fillStyle="#ffb5c2";
+    ctx.beginPath();
+    ctx.moveTo(19,0);
+    ctx.lineTo(-12,-11);
+    ctx.lineTo(-8,0);
+    ctx.lineTo(-12,11);
     ctx.closePath();
     ctx.fill();
 
+    ctx.fillStyle="#ed5878";
+    ctx.fillRect(-17,-5,8,10);
+
+    ctx.fillStyle="#fff2ed";
+    ctx.beginPath();
+    ctx.arc(2,0,4,0,Math.PI*2);
+    ctx.fill();
+
+    if(holding) {
+      ctx.fillStyle="#f5a14c";
+      ctx.beginPath();
+      ctx.moveTo(-16,-5);
+      ctx.lineTo(-30,0);
+      ctx.lineTo(-16,5);
+      ctx.closePath();
+      ctx.fill();
+    }
+  } else {
+    ctx.rotate(player.rotation);
+    ctx.fillStyle="#ed5878";
+    ctx.fillRect(-SIZE/2,-SIZE/2,SIZE,SIZE);
     ctx.strokeStyle="#fff2ed";
-    ctx.stroke();
-   }
-   continue;
+    ctx.lineWidth=2;
+    ctx.strokeRect(-SIZE/2,-SIZE/2,SIZE,SIZE);
+
+    ctx.fillStyle="#fff2ed";
+    ctx.fillRect(-7,-6,5,5);
+    ctx.fillRect(4,-6,5,5);
+    ctx.fillRect(-5,5,11,3);
   }
 
-  const count=o.type==="triple"?3:o.type==="double"?2:1;
+  ctx.restore();
+}
 
-  for(let i=0;i<count;i++){
-   const sx=x+i*36;
+function draw() {
+  drawBackground();
 
-   ctx.beginPath();
-   ctx.moveTo(sx,GROUND);
-   ctx.lineTo(sx+18,GROUND-34);
-   ctx.lineTo(sx+36,GROUND);
-   ctx.closePath();
-
-   ctx.fillStyle="#ed5878";
-   ctx.fill();
-
-   ctx.strokeStyle="#fff2ed";
-   ctx.stroke();
+  for(const tunnel of currentLevel().tunnels) {
+    if(tunnel.end-distance>-50&&tunnel.start-distance<W+50) {
+      drawTunnel(tunnel);
+    }
   }
- }
-}
 
-function drawTunnelHazards(){
- const tunnel=currentTunnel();
- if(!tunnel)return;
+  drawGround();
+  drawObjects();
+  drawPlayer();
 
- for(const h of tunnel.hazards){
-  const x=h.x-distance;
+  if(!running) {
+    ctx.fillStyle="#fff2ed";
+    ctx.font="700 17px DM Sans";
+    ctx.textAlign="center";
 
-  ctx.fillStyle="#ed5878";
-  ctx.fillRect(x,h.y,h.w,h.h);
-
-  ctx.strokeStyle="#fff2ed";
-  ctx.strokeRect(x,h.y,h.w,h.h);
-
-  ctx.fillStyle="#ffb5c2";
-  ctx.globalAlpha=.5;
-  ctx.fillRect(x+5,h.y+5,h.w-10,4);
-  ctx.globalAlpha=1;
- }
-}
-
-function drawPlayer(){
- ctx.save();
- ctx.translate(PLAYER_X+SIZE/2,player.y+SIZE/2);
- ctx.rotate(player.rotation);
-
- ctx.shadowColor="#ed5878";
- ctx.shadowBlur=20;
-
- if(currentMode()==="rocket"){
-  // Original little crimson rocket.
-  ctx.fillStyle="#ffb5c2";
-  ctx.beginPath();
-  ctx.moveTo(-20,-11);
-  ctx.lineTo(15,-11);
-  ctx.lineTo(25,0);
-  ctx.lineTo(15,11);
-  ctx.lineTo(-20,11);
-  ctx.closePath();
-  ctx.fill();
-
-  ctx.strokeStyle="#fff2ed";
-  ctx.stroke();
-
-  ctx.fillStyle="#a32648";
-  ctx.beginPath();
-  ctx.arc(9,0,4,0,Math.PI*2);
-  ctx.fill();
-
-  ctx.fillStyle="#ed5878";
-  ctx.beginPath();
-  ctx.moveTo(-20,-6);
-  ctx.lineTo(-32,0);
-  ctx.lineTo(-20,6);
-  ctx.fill();
-
-  if(inputHeld){
-   ctx.fillStyle="#ff9a45";
-   ctx.beginPath();
-   ctx.moveTo(-22,-5);
-   ctx.lineTo(-39,0);
-   ctx.lineTo(-22,5);
-   ctx.fill();
+    if(distance===0) {
+      ctx.fillText("PRESS SPACE OR TAP TO START",W/2,80);
+    } else if(distance<currentLevel().length) {
+      ctx.fillText(paused?"PAUSED":"PRESS TO TRY AGAIN",W/2,80);
+    }
   }
- }else{
-  ctx.fillStyle="#ffb5c2";
-  ctx.fillRect(-SIZE/2,-SIZE/2,SIZE,SIZE);
 
-  ctx.strokeStyle="#a32648";
-  ctx.lineWidth=3;
-  ctx.strokeRect(-SIZE/2,-SIZE/2,SIZE,SIZE);
-
-  ctx.shadowBlur=0;
-  ctx.fillStyle="#321522";
-  ctx.fillRect(-9,-5,6,7);
-  ctx.fillRect(4,-5,6,7);
-  ctx.fillRect(-7,8,14,3);
- }
-
- ctx.restore();
+  if(deathFlash>0) {
+    ctx.fillStyle=`rgba(237,88,120,${deathFlash/35})`;
+    ctx.fillRect(0,0,W,H);
+    deathFlash--;
+  }
 }
 
-function draw(){
- drawBackground();
- drawTunnel();
- drawObjects();
- drawTunnelHazards();
- drawLily(740,95,.65);
- drawPlayer();
+function gameLoop(time) {
+  if(!running) return;
 
- if(finished){
-  ctx.fillStyle="#10090edd";
-  ctx.fillRect(0,0,W,H);
+  const dt=Math.min((time-lastTime)/16.67,2);
+  lastTime=time;
 
-  ctx.fillStyle="#ffb5c2";
-  ctx.textAlign="center";
-  ctx.font="bold 42px DM Sans";
-  ctx.fillText("LEVEL COMPLETE!",W/2,180);
+  update(dt);
+  draw();
 
-  ctx.font="18px DM Sans";
-  ctx.fillText(level.name,W/2,220);
- }
+  if(running) animationFrame=requestAnimationFrame(gameLoop);
 }
 
-draw();
+$("startButton").addEventListener("click",()=>{
+  if(running||paused) togglePause();
+  else {
+    resetGame();
+    startGame();
+  }
+});
+
+$("restartButton").addEventListener("click",()=>{
+  resetGame();
+  startGame();
+});
+
+$("practiceButton").addEventListener("click",togglePractice);
+$("checkpointButton").addEventListener("click",setCheckpoint);
+
+canvas.addEventListener("pointerdown",e=>{
+  e.preventDefault();
+  setHolding(true);
+  if(currentMode==="cube") jumpOrStart();
+});
+
+window.addEventListener("pointerup",()=>holding=false);
+window.addEventListener("pointercancel",()=>holding=false);
+
+window.addEventListener("keydown",e=>{
+  if(e.code==="Space"||e.code==="ArrowUp"||e.code==="KeyW") {
+    e.preventDefault();
+    if(!e.repeat) {
+      if(currentMode==="rocket") setHolding(true);
+      else jumpOrStart();
+    }
+  }
+
+  if(e.code==="Escape") togglePause();
+});
+
+window.addEventListener("keyup",e=>{
+  if(e.code==="Space"||e.code==="ArrowUp"||e.code==="KeyW") {
+    holding=false;
+  }
+});
+
+loadProgress();
+makeLevelCards();
+resetGame();
 </script>
 </body>
 </html>
