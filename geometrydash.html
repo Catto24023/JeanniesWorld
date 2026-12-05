@@ -10,7 +10,7 @@
 :root {
  --night:#10090e;--plum:#21101a;--wine:#a32648;
  --rose:#ed5878;--blush:#ffb5c2;--cream:#fff2ed;
- --muted:#ddc4cc;--card:#321522;
+ --muted:#ddc4cc;
 }
 *{box-sizing:border-box}
 body{
@@ -40,6 +40,7 @@ button{
 }
 button:hover{transform:translateY(-2px);box-shadow:0 5px 20px #ed587855}
 button:active{transform:scale(.97)}
+button:disabled{opacity:.4;cursor:not-allowed}
 .secondary{background:#29121e;border-color:#793047;color:var(--blush)}
 .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:22px 0}
 .level-card{background:#1c0e17;border:1px solid #793047;border-radius:15px;padding:18px 10px}
@@ -62,11 +63,7 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
 #message{min-height:26px;color:var(--blush);font-weight:700;margin-top:14px}
 #modeIndicator{color:var(--rose);font-size:.8rem;font-weight:800;letter-spacing:2px;margin:8px}
 footer{font-size:.8rem;color:#9e7886;padding:0 10px 30px}
-@media(max-width:650px){
- .levels{grid-template-columns:repeat(2,1fr)}
- .panel{padding:14px}
- .level-card p{min-height:60px}
-}
+@media(max-width:650px){.levels{grid-template-columns:repeat(2,1fr)}.panel{padding:14px}}
 @media(max-width:420px){.levels{grid-template-columns:1fr}}
 </style>
 </head>
@@ -113,72 +110,75 @@ const canvas=document.getElementById("game");
 const ctx=canvas.getContext("2d");
 const W=900,H=400,GROUND=325,SIZE=32,PX=165;
 
+/*
+Obstacle types:
+spike = ground spike
+double / triple = groups of ground spikes
+block = solid block
+pit = gap in the floor
+ceiling = hanging spikes that the cube must avoid jumping into
+ceilingDouble = two hanging spike groups
+rocketStart / rocketEnd = switch flight sections on and off
+*/
+
 const levels=[
 {
  name:"Crimson Beginning",difficulty:"EASY",speed:5,length:3600,
  obstacles:[
- [420,"spike"],[650,"spike"],[850,"double"],[1130,"spike"],
- [1370,"pit",100],[1640,"double"],[1900,"spike"],[2150,"block"],
- [2420,"spike"],[2630,"double"],[2910,"pit",110],[3220,"double"]
+ [850,"spike"],[1160,"spike"],[1480,"double"],
+ [1850,"spike"],[2180,"pit",85],[2510,"double"],
+ [2900,"block"],[3250,"spike"]
  ],rockets:[]
 },
 {
- name:"Web of Thorns",difficulty:"MEDIUM",speed:5.7,length:4100,
+ name:"Web of Thorns",difficulty:"MEDIUM",speed:5.2,length:4300,
  obstacles:[
- [390,"double"],[670,"spike"],[880,"ceiling"],[1110,"pit",100],
- [1390,"triple"],[1700,"ceilingDouble"],[1980,"block"],
- [2240,"double"],[2510,"pit",120],[2820,"ceiling"],
- [3090,"triple"],[3440,"double"],[3760,"ceilingDouble"]
+ [900,"spike"],[1250,"double"],[1650,"ceiling"],
+ [2050,"spike"],[2440,"ceilingDouble"],[2840,"pit",90],
+ [3250,"double"],[3650,"ceiling"],[4000,"spike"]
  ],rockets:[]
 },
 {
- name:"Blood Moon",difficulty:"HARD",speed:6.4,length:4650,
+ name:"Blood Moon",difficulty:"HARD",speed:6.2,length:4800,
  obstacles:[
- [370,"triple"],[660,"pit",110],[940,"ceilingDouble"],
- [1220,"double"],[1480,"block"],[1730,"pit",130],
- [2040,"triple"],[2360,"ceiling"],[2600,"double"],
- [2850,"pit",120],[3150,"ceilingDouble"],[3440,"triple"],
- [3750,"block"],[4010,"double"],[4300,"triple"]
+ [900,"double"],[1190,"spike"],[1500,"ceilingDouble"],
+ [1840,"triple"],[2180,"pit",110],[2550,"block"],
+ [2860,"ceiling"],[3200,"double"],[3550,"ceilingDouble"],
+ [3900,"triple"],[4300,"spike"]
  ],rockets:[]
 },
 {
- name:"Flight Risk",difficulty:"HARD",speed:6.5,length:4900,
+ name:"Flight Risk",difficulty:"HARD",speed:6.5,length:5100,
  obstacles:[
- [400,"double"],[720,"spike"],[1050,"rocketStart"],
- [1110,"ceiling"],[1370,"ceilingDouble"],[1630,"spike"],
- [1870,"rocketEnd"],[2100,"triple"],[2400,"pit",120],
- [2710,"double"],[3000,"rocketStart"],[3060,"ceilingDouble"],
- [3310,"ceiling"],[3550,"rocketEnd"],[3820,"triple"],
- [4150,"double"],[4490,"block"]
- ],rockets:[[1050,1870],[3000,3550]]
+ [900,"double"],[1250,"spike"],[1600,"rocketStart"],
+ [1660,"rocketCeiling"],[1900,"rocketFloor"],[2150,"rocketCeiling"],
+ [2400,"rocketEnd"],[2750,"triple"],[3150,"pit",110],
+ [3550,"rocketStart"],[3610,"rocketCeiling"],[3900,"rocketFloor"],
+ [4150,"rocketEnd"],[4550,"double"],[4850,"spike"]
+ ],rockets:[[1600,2400],[3550,4150]]
 },
 {
- name:"The Spider's Web",difficulty:"VERY HARD",speed:7.1,length:5400,
+ name:"The Spider's Web",difficulty:"VERY HARD",speed:7,length:5600,
  obstacles:[
- [380,"triple"],[670,"pit",120],[950,"ceilingDouble"],
- [1220,"rocketStart"],[1280,"ceiling"],[1480,"ceilingDouble"],
- [1700,"spike"],[1900,"rocketEnd"],[2150,"double"],
- [2410,"block"],[2650,"rocketStart"],[2720,"ceilingDouble"],
- [2940,"ceiling"],[3160,"ceilingDouble"],[3370,"rocketEnd"],
- [3610,"pit",130],[3900,"triple"],[4180,"rocketStart"],
- [4250,"ceiling"],[4480,"ceilingDouble"],[4710,"rocketEnd"],
- [4940,"triple"],[5200,"double"]
- ],rockets:[[1220,1900],[2650,3370],[4180,4710]]
+ [900,"triple"],[1230,"pit",100],[1600,"ceilingDouble"],
+ [1950,"rocketStart"],[2010,"rocketCeiling"],[2250,"rocketFloor"],
+ [2500,"rocketCeiling"],[2750,"rocketEnd"],[3100,"double"],
+ [3450,"block"],[3800,"rocketStart"],[3860,"rocketCeiling"],
+ [4120,"rocketFloor"],[4380,"rocketEnd"],[4750,"triple"],
+ [5150,"ceiling"],[5400,"double"]
+ ],rockets:[[1950,2750],[3800,4380]]
 },
 {
- name:"Scarlet Collapse",difficulty:"EXTREME",speed:7.8,length:6100,
+ name:"Scarlet Collapse",difficulty:"EXTREME",speed:7.5,length:6200,
  obstacles:[
- [360,"double"],[590,"triple"],[850,"pit",130],[1130,"ceilingDouble"],
- [1400,"rocketStart"],[1470,"ceilingDouble"],[1660,"ceiling"],
- [1840,"ceilingDouble"],[2020,"rocketEnd"],[2220,"triple"],
- [2470,"pit",130],[2730,"rocketStart"],[2800,"ceilingDouble"],
- [3000,"ceiling"],[3200,"ceilingDouble"],[3400,"rocketEnd"],
- [3600,"triple"],[3860,"block"],[4090,"rocketStart"],
- [4160,"ceiling"],[4360,"ceilingDouble"],[4560,"ceiling"],
- [4760,"rocketEnd"],[4970,"pit",140],[5260,"triple"],
- [5510,"rocketStart"],[5580,"ceilingDouble"],[5770,"ceilingDouble"],
- [5950,"rocketEnd"]
- ],rockets:[[1400,2020],[2730,3400],[4090,4760],[5510,6100]]
+ [900,"double"],[1200,"triple"],[1550,"ceilingDouble"],
+ [1900,"rocketStart"],[1960,"rocketCeiling"],[2180,"rocketFloor"],
+ [2400,"rocketCeiling"],[2620,"rocketEnd"],[2950,"pit",120],
+ [3300,"triple"],[3650,"rocketStart"],[3710,"rocketCeiling"],
+ [3930,"rocketFloor"],[4150,"rocketCeiling"],[4370,"rocketEnd"],
+ [4700,"ceilingDouble"],[5050,"triple"],[5400,"rocketStart"],
+ [5460,"rocketCeiling"],[5680,"rocketFloor"],[5900,"rocketEnd"]
+ ],rockets:[[1900,2620],[3650,4370],[5400,6100]]
 }
 ];
 
@@ -197,10 +197,18 @@ function buildMenu(){
  levels.forEach((l,i)=>{
   const card=document.createElement("div");
   card.className="level-card"+(i>=unlocked?" locked":"");
+  const descriptions=[
+   "Learn to jump and avoid gaps.",
+   "Watch your head! Ceiling spikes arrive.",
+   "Tighter jumps and more hazards.",
+   "Your first rocket flight.",
+   "Switch between cube and rocket.",
+   "The final crimson challenge."
+  ];
   card.innerHTML=`
    <div class="level-number">LEVEL 0${i+1}</div>
    <h3>${l.name}</h3>
-   <p>${i===0?"Learn the basics.":i===1?"Watch the ceiling.":i===2?"Fast and dangerous.":i===3?"Meet the rocket.":i===4?"Cube and rocket chaos.":"The final nightmare."}</p>
+   <p>${descriptions[i]}</p>
    <div class="difficulty">${l.difficulty}</div>
    <button ${i>=unlocked?"disabled":""}>${i>=unlocked?"LOCKED":"PLAY"}</button>`;
   card.querySelector("button").addEventListener("click",()=>chooseLevel(i));
@@ -249,6 +257,7 @@ function updateMode(){
 function press(){
  if(document.getElementById("gameScreen").style.display==="none")return;
  if(finished||paused)return;
+
  if(!running){
   running=true;
   document.getElementById("message").textContent="";
@@ -335,17 +344,27 @@ function collides(){
  for(const o of obstacles){
   if(o.type==="pit"||o.type==="rocketStart"||o.type==="rocketEnd")continue;
   const ox=o.x;
-  if(right<ox||left>ox+(o.width||42))continue;
 
   if(o.type==="block"){
    if(right>ox&&left<ox+42&&bottom>GROUND-42&&top<GROUND)return true;
-  }else if(o.type==="ceiling"||o.type==="ceilingDouble"){
-   const count=o.type==="ceilingDouble"?2:1;
-   for(let i=0;i<count;i++){
+  }
+  else if(o.type==="ceiling"){
+   // Hanging ceiling hazard: safe on the ground, dangerous when jumping.
+   if(right>ox&&left<ox+48&&top<190&&bottom>145)return true;
+  }
+  else if(o.type==="ceilingDouble"){
+   for(let i=0;i<2;i++){
     const sx=ox+i*36;
-    if(right>sx+5&&left<sx+31&&top<35)return true;
+    if(right>sx+3&&left<sx+33&&top<190&&bottom>145)return true;
    }
-  }else{
+  }
+  else if(o.type==="rocketCeiling"){
+   if(right>ox&&left<ox+55&&top<70)return true;
+  }
+  else if(o.type==="rocketFloor"){
+   if(right>ox&&left<ox+55&&bottom>GROUND-65)return true;
+  }
+  else{
    const count=o.type==="triple"?3:o.type==="double"?2:1;
    for(let i=0;i<count;i++){
     const sx=ox+i*36;
@@ -451,10 +470,10 @@ function drawBackground(){
 function drawRocketTunnel(){
  if(!rocketActive())return;
  ctx.fillStyle="#080509";
- ctx.fillRect(0,0,W,23);
+ ctx.fillRect(0,0,W,22);
  ctx.fillRect(0,GROUND-5,W,5);
  ctx.strokeStyle="#ed5878";ctx.lineWidth=3;
- ctx.beginPath();ctx.moveTo(0,25);ctx.lineTo(W,25);
+ ctx.beginPath();ctx.moveTo(0,24);ctx.lineTo(W,24);
  ctx.moveTo(0,GROUND-7);ctx.lineTo(W,GROUND-7);
  ctx.stroke();
 }
@@ -470,7 +489,7 @@ function drawObstacles(){
    ctx.beginPath();ctx.moveTo(x,GROUND);ctx.lineTo(x+o.width,GROUND);ctx.stroke();
    continue;
   }
-  if(o.type==="rocketStart"||o.type==="rocketEnd")continue;
+  if(["rocketStart","rocketEnd"].includes(o.type))continue;
 
   if(o.type==="block"){
    ctx.fillStyle="#a32648";ctx.fillRect(x,GROUND-42,42,42);
@@ -482,10 +501,19 @@ function drawObstacles(){
    const count=o.type==="ceilingDouble"?2:1;
    for(let i=0;i<count;i++){
     const sx=x+i*36;
-    ctx.beginPath();ctx.moveTo(sx,0);ctx.lineTo(sx+18,36);ctx.lineTo(sx+36,0);
+    ctx.beginPath();ctx.moveTo(sx,0);ctx.lineTo(sx+18,185);ctx.lineTo(sx+36,0);
     ctx.closePath();ctx.fillStyle="#ed5878";ctx.fill();
     ctx.strokeStyle="#fff2ed";ctx.stroke();
    }
+   continue;
+  }
+
+  if(o.type==="rocketCeiling"||o.type==="rocketFloor"){
+   const y=o.type==="rocketCeiling"?0:GROUND-60;
+   const tip=o.type==="rocketCeiling"?65:GROUND;
+   ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+27,tip);ctx.lineTo(x+55,y);
+   ctx.closePath();ctx.fillStyle="#ed5878";ctx.fill();
+   ctx.strokeStyle="#fff2ed";ctx.stroke();
    continue;
   }
 
