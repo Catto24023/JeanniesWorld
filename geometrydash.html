@@ -6,842 +6,545 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Geometry Dash — Crimson Arcade</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
-
 <style>
 :root {
-    --night:#10090e;
-    --plum:#21101a;
-    --wine:#a32648;
-    --rose:#ed5878;
-    --blush:#ffb5c2;
-    --cream:#fff2ed;
-    --muted:#ddc4cc;
+ --night:#10090e;--plum:#21101a;--wine:#a32648;
+ --rose:#ed5878;--blush:#ffb5c2;--cream:#fff2ed;
+ --muted:#ddc4cc;--card:#321522;
 }
-
-* { box-sizing:border-box; }
-
-body {
-    margin:0;
-    min-height:100vh;
-    background:radial-gradient(ellipse at top,#471629,transparent 55%),var(--night);
-    color:var(--cream);
-    font-family:'DM Sans',sans-serif;
-    text-align:center;
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;text-align:center;color:var(--cream);
+ background:radial-gradient(ellipse at top,#471629,transparent 55%),var(--night);
+ font-family:'DM Sans',sans-serif;
 }
-
-header { padding:28px 15px 12px; }
-
-h1 {
-    font-family:'Playfair Display',serif;
-    font-size:clamp(2.4rem,7vw,4.5rem);
-    margin:0;
-    color:var(--blush);
-    text-shadow:0 0 25px #ed587866;
+header{padding:28px 12px 10px}
+h1{
+ font:800 clamp(2.5rem,7vw,4.5rem) 'Playfair Display',serif;
+ color:var(--blush);margin:0;text-shadow:0 0 25px #ed587866;
 }
-
-.subtitle {
-    color:var(--muted);
-    letter-spacing:3px;
-    font-size:.75rem;
-    text-transform:uppercase;
-    margin-top:8px;
+.subtitle{font-size:.75rem;letter-spacing:3px;color:var(--muted);margin-top:8px}
+main{width:min(950px,94%);margin:20px auto 50px}
+.panel{
+ background:linear-gradient(145deg,#321522,#1b0c15);
+ border:1px solid #793047;border-radius:20px;padding:22px;
+ box-shadow:0 12px 40px #0005;
 }
-
-main { width:min(950px,94%); margin:20px auto 60px; }
-
-.panel {
-    background:linear-gradient(145deg,#321522,#1b0c15);
-    border:1px solid #793047;
-    border-radius:20px;
-    padding:24px;
-    box-shadow:0 12px 40px #0005;
+h2{font:700 1.8rem 'Playfair Display',serif;color:var(--blush);margin:0 0 8px}
+p{color:var(--muted);line-height:1.6}
+button{
+ font-family:inherit;font-weight:800;color:white;cursor:pointer;
+ border:1px solid var(--rose);border-radius:12px;padding:12px 19px;
+ background:linear-gradient(135deg,#a32648,#641d38);transition:.2s;
+ touch-action:none;
 }
-
-h2 {
-    font-family:'Playfair Display',serif;
-    color:var(--blush);
-    font-size:1.8rem;
-    margin:0 0 10px;
+button:hover{transform:translateY(-2px);box-shadow:0 5px 20px #ed587855}
+button:active{transform:scale(.97)}
+.secondary{background:#29121e;border-color:#793047;color:var(--blush)}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:22px 0}
+.level-card{background:#1c0e17;border:1px solid #793047;border-radius:15px;padding:18px 10px}
+.level-number{font-size:.7rem;letter-spacing:2px;color:var(--rose)}
+.level-card h3{margin:8px 0;color:var(--cream)}
+.level-card p{font-size:.83rem;min-height:44px}
+.difficulty{font-size:.7rem;letter-spacing:1px;color:var(--blush);margin:8px}
+.locked{opacity:.45}
+.mode-row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:15px}
+.mode-row label{background:#1c0e17;border:1px solid #793047;border-radius:10px;padding:10px 14px;color:var(--muted)}
+input{accent-color:var(--rose)}
+#gameScreen{display:none}
+.game-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.game-info{color:var(--blush);font-weight:800}
+.progress-wrap{height:12px;background:#170b12;border:1px solid #793047;border-radius:20px;overflow:hidden;margin-bottom:12px}
+#progress{width:0;height:100%;background:linear-gradient(90deg,#a32648,#ff9aaf)}
+.canvas-wrap{border:2px solid #a32648;border-radius:15px;overflow:hidden;background:#140a12;touch-action:none}
+canvas{display:block;width:100%;height:auto;touch-action:none}
+.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:15px}
+#message{min-height:26px;color:var(--blush);font-weight:700;margin-top:14px}
+#modeIndicator{color:var(--rose);font-size:.8rem;font-weight:800;letter-spacing:2px;margin:8px}
+footer{font-size:.8rem;color:#9e7886;padding:0 10px 30px}
+@media(max-width:650px){
+ .levels{grid-template-columns:repeat(2,1fr)}
+ .panel{padding:14px}
+ .level-card p{min-height:60px}
 }
-
-p { color:var(--muted); line-height:1.6; }
-
-button {
-    font-family:inherit;
-    font-weight:800;
-    border:1px solid var(--rose);
-    border-radius:12px;
-    padding:12px 20px;
-    background:linear-gradient(135deg,#a32648,#641d38);
-    color:white;
-    cursor:pointer;
-    transition:.2s;
-}
-
-button:hover {
-    transform:translateY(-2px);
-    box-shadow:0 5px 20px #ed587855;
-}
-
-button:active { transform:scale(.97); }
-
-button.secondary {
-    background:#29121e;
-    border-color:#793047;
-    color:var(--blush);
-}
-
-#gameScreen { display:none; }
-
-.levels {
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:14px;
-    margin:24px 0;
-}
-
-.level-card {
-    background:#1c0e17;
-    border:1px solid #793047;
-    border-radius:15px;
-    padding:20px 10px;
-}
-
-.level-number {
-    color:var(--rose);
-    font-size:.7rem;
-    letter-spacing:2px;
-    text-transform:uppercase;
-}
-
-.level-card h3 { color:var(--cream); margin:8px 0; }
-.level-card p { font-size:.85rem; min-height:42px; }
-
-.mode-row {
-    display:flex;
-    justify-content:center;
-    flex-wrap:wrap;
-    gap:10px;
-    margin-top:15px;
-}
-
-.mode-row label {
-    background:#1c0e17;
-    border:1px solid #793047;
-    border-radius:10px;
-    padding:10px 14px;
-    color:var(--muted);
-    cursor:pointer;
-}
-
-.mode-row input { accent-color:var(--rose); }
-
-.game-top {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:10px;
-    flex-wrap:wrap;
-    margin-bottom:12px;
-}
-
-.game-info { color:var(--blush); font-weight:800; }
-
-.progress-wrap {
-    background:#170b12;
-    border:1px solid #793047;
-    border-radius:20px;
-    height:12px;
-    overflow:hidden;
-    margin-bottom:12px;
-}
-
-#progress {
-    width:0%;
-    height:100%;
-    background:linear-gradient(90deg,#a32648,#ff9aaf);
-}
-
-.canvas-wrap {
-    overflow:hidden;
-    border-radius:15px;
-    border:2px solid #a32648;
-    background:#140a12;
-    touch-action:manipulation;
-}
-
-canvas {
-    display:block;
-    width:100%;
-    height:auto;
-    touch-action:manipulation;
-}
-
-.controls {
-    display:flex;
-    justify-content:center;
-    flex-wrap:wrap;
-    gap:10px;
-    margin-top:15px;
-}
-
-#message {
-    min-height:26px;
-    color:var(--blush);
-    font-weight:700;
-    margin-top:14px;
-}
-
-footer {
-    color:#9e7886;
-    font-size:.8rem;
-    padding:0 10px 30px;
-}
-
-@media(max-width:650px) {
-    .levels { grid-template-columns:1fr; }
-    .level-card p { min-height:auto; }
-    .panel { padding:16px; }
-}
+@media(max-width:420px){.levels{grid-template-columns:1fr}}
 </style>
 </head>
-
 <body>
 <header>
-    <h1>Geometry Dash</h1>
-    <div class="subtitle">A crimson little challenge</div>
+ <h1>Geometry Dash</h1>
+ <div class="subtitle">A crimson little challenge</div>
 </header>
 
 <main>
 <section id="menuScreen" class="panel">
-    <h2>Choose your level</h2>
-    <p>Six levels. More obstacles. More chaos.</p>
-
-    <div class="levels">
-        <div class="level-card">
-            <div class="level-number">Level 01</div>
-            <h3>Crimson Beginning</h3>
-            <p>Learn the basics.</p>
-            <button onclick="chooseLevel(0)">Play</button>
-        </div>
-        <div class="level-card">
-            <div class="level-number">Level 02</div>
-            <h3>Web of Thorns</h3>
-            <p>Careful jumps and hanging spikes.</p>
-            <button onclick="chooseLevel(1)">Play</button>
-        </div>
-        <div class="level-card">
-            <div class="level-number">Level 03</div>
-            <h3>Blood Moon</h3>
-            <p>A little faster, a little harder.</p>
-            <button onclick="chooseLevel(2)">Play</button>
-        </div>
-        <div class="level-card">
-            <div class="level-number">Level 04</div>
-            <h3>Spider's Web</h3>
-            <p>More combinations to master.</p>
-            <button onclick="chooseLevel(3)">Play</button>
-        </div>
-        <div class="level-card">
-            <div class="level-number">Level 05</div>
-            <h3>Scarlet Descent</h3>
-            <p>Watch your timing.</p>
-            <button onclick="chooseLevel(4)">Play</button>
-        </div>
-        <div class="level-card">
-            <div class="level-number">Level 06</div>
-            <h3>Final Bloom</h3>
-            <p>The biggest challenge so far.</p>
-            <button onclick="chooseLevel(5)">Play</button>
-        </div>
-    </div>
-
-    <div class="mode-row">
-        <label><input type="radio" name="mode" value="normal" checked> Normal mode</label>
-        <label><input type="radio" name="mode" value="practice"> Practice mode</label>
-    </div>
-
-    <p style="font-size:.85rem;margin-top:18px">
-        SPACE / CLICK / TAP to jump
-    </p>
+ <h2>Choose your level</h2>
+ <p>Six levels. One cube. Questionable survival odds.</p>
+ <div class="levels" id="levelList"></div>
+ <div class="mode-row">
+  <label><input type="radio" name="mode" value="normal" checked> Normal</label>
+  <label><input type="radio" name="mode" value="practice"> Practice</label>
+ </div>
+ <p style="font-size:.82rem">Cube: press to jump · Rocket: hold to rise, release to fall</p>
 </section>
 
 <section id="gameScreen" class="panel">
-    <div class="game-top">
-        <div class="game-info" id="levelName">Level</div>
-        <div class="game-info" id="attemptText">Attempt 1</div>
-        <button class="secondary" onclick="backToMenu()">← Levels</button>
-    </div>
-
-    <div class="progress-wrap">
-        <div id="progress"></div>
-    </div>
-
-    <div class="canvas-wrap">
-        <canvas id="game" width="900" height="400"></canvas>
-    </div>
-
-    <div id="message">Press SPACE or tap to start!</div>
-
-    <div class="controls">
-        <button onclick="jump()">JUMP</button>
-        <button class="secondary" onclick="restartLevel()">Restart</button>
-        <button class="secondary" id="pauseButton" onclick="togglePause()">Pause</button>
-        <button class="secondary" id="nextButton" onclick="nextLevel()" style="display:none">Next level →</button>
-    </div>
-
-    <p style="font-size:.8rem">
-        Hanging spikes are dangerous when you jump into them. Stay low!
-    </p>
+ <div class="game-top">
+  <div class="game-info" id="levelName"></div>
+  <div class="game-info" id="attemptText">Attempt 1</div>
+  <button class="secondary" onclick="backToMenu()">← Levels</button>
+ </div>
+ <div class="progress-wrap"><div id="progress"></div></div>
+ <div id="modeIndicator">CUBE MODE</div>
+ <div class="canvas-wrap"><canvas id="game" width="900" height="400"></canvas></div>
+ <div id="message">Press SPACE or tap to start!</div>
+ <div class="controls">
+  <button id="jumpButton">HOLD / JUMP</button>
+  <button class="secondary" onclick="restartLevel()">Restart</button>
+  <button class="secondary" onclick="togglePause()" id="pauseButton">Pause</button>
+ </div>
+ <p style="font-size:.8rem">Cube: tap to jump. Rocket: hold to fly up and release to descend.</p>
 </section>
 </main>
-
 <footer>Made with questionable cube survival skills.</footer>
 
 <script>
-const canvas = document.getElementById("game");
-const ctx = canvas.getContext("2d");
+const canvas=document.getElementById("game");
+const ctx=canvas.getContext("2d");
+const W=900,H=400,GROUND=325,SIZE=32,PX=165;
 
-const WIDTH = 900;
-const HEIGHT = 400;
-const GROUND = 325;
-const SIZE = 34;
-const PLAYER_X = 165;
-
-const levels = [
+const levels=[
 {
-    name:"Crimson Beginning",
-    speed:4.8,
-    length:3400,
-    obstacles:[
-        [450,"spike"],[720,"spike"],[1000,"double"],
-        [1320,"pit",85],[1650,"spike"],[1930,"block"],
-        [2240,"double"],[2590,"pit",90],[2930,"triple"]
-    ]
+ name:"Crimson Beginning",difficulty:"EASY",speed:5,length:3600,
+ obstacles:[
+ [420,"spike"],[650,"spike"],[850,"double"],[1130,"spike"],
+ [1370,"pit",100],[1640,"double"],[1900,"spike"],[2150,"block"],
+ [2420,"spike"],[2630,"double"],[2910,"pit",110],[3220,"double"]
+ ],rockets:[]
 },
 {
-    name:"Web of Thorns",
-    speed:5,
-    length:3800,
-    obstacles:[
-        [470,"spike"],[750,"ceiling"],[1050,"double"],
-        [1380,"pit",90],[1730,"ceiling"],[2040,"spike"],
-        [2350,"block"],[2670,"double"],[3020,"pit",90],
-        [3380,"triple"]
-    ]
+ name:"Web of Thorns",difficulty:"MEDIUM",speed:5.7,length:4100,
+ obstacles:[
+ [390,"double"],[670,"spike"],[880,"ceiling"],[1110,"pit",100],
+ [1390,"triple"],[1700,"ceilingDouble"],[1980,"block"],
+ [2240,"double"],[2510,"pit",120],[2820,"ceiling"],
+ [3090,"triple"],[3440,"double"],[3760,"ceilingDouble"]
+ ],rockets:[]
 },
 {
-    name:"Blood Moon",
-    speed:5.3,
-    length:4100,
-    obstacles:[
-        [460,"double"],[760,"ceiling"],[1080,"spike"],
-        [1370,"pit",95],[1730,"triple"],[2100,"ceiling"],
-        [2430,"block"],[2760,"double"],[3090,"pit",95],
-        [3470,"triple"]
-    ]
+ name:"Blood Moon",difficulty:"HARD",speed:6.4,length:4650,
+ obstacles:[
+ [370,"triple"],[660,"pit",110],[940,"ceilingDouble"],
+ [1220,"double"],[1480,"block"],[1730,"pit",130],
+ [2040,"triple"],[2360,"ceiling"],[2600,"double"],
+ [2850,"pit",120],[3150,"ceilingDouble"],[3440,"triple"],
+ [3750,"block"],[4010,"double"],[4300,"triple"]
+ ],rockets:[]
 },
 {
-    name:"Spider's Web",
-    speed:5.6,
-    length:4500,
-    obstacles:[
-        [460,"spike"],[740,"ceiling"],[1050,"double"],
-        [1370,"pit",95],[1740,"ceiling"],[2070,"triple"],
-        [2440,"block"],[2770,"ceiling"],[3100,"double"],
-        [3450,"pit",100],[3830,"triple"]
-    ]
+ name:"Flight Risk",difficulty:"HARD",speed:6.5,length:4900,
+ obstacles:[
+ [400,"double"],[720,"spike"],[1050,"rocketStart"],
+ [1110,"ceiling"],[1370,"ceilingDouble"],[1630,"spike"],
+ [1870,"rocketEnd"],[2100,"triple"],[2400,"pit",120],
+ [2710,"double"],[3000,"rocketStart"],[3060,"ceilingDouble"],
+ [3310,"ceiling"],[3550,"rocketEnd"],[3820,"triple"],
+ [4150,"double"],[4490,"block"]
+ ],rockets:[[1050,1870],[3000,3550]]
 },
 {
-    name:"Scarlet Descent",
-    speed:5.9,
-    length:4800,
-    obstacles:[
-        [460,"double"],[760,"ceiling"],[1090,"triple"],
-        [1450,"pit",100],[1820,"ceiling"],[2150,"block"],
-        [2480,"double"],[2820,"ceiling"],[3160,"triple"],
-        [3530,"pit",100],[3920,"double"],[4290,"triple"]
-    ]
+ name:"The Spider's Web",difficulty:"VERY HARD",speed:7.1,length:5400,
+ obstacles:[
+ [380,"triple"],[670,"pit",120],[950,"ceilingDouble"],
+ [1220,"rocketStart"],[1280,"ceiling"],[1480,"ceilingDouble"],
+ [1700,"spike"],[1900,"rocketEnd"],[2150,"double"],
+ [2410,"block"],[2650,"rocketStart"],[2720,"ceilingDouble"],
+ [2940,"ceiling"],[3160,"ceilingDouble"],[3370,"rocketEnd"],
+ [3610,"pit",130],[3900,"triple"],[4180,"rocketStart"],
+ [4250,"ceiling"],[4480,"ceilingDouble"],[4710,"rocketEnd"],
+ [4940,"triple"],[5200,"double"]
+ ],rockets:[[1220,1900],[2650,3370],[4180,4710]]
 },
 {
-    name:"Final Bloom",
-    speed:6.2,
-    length:5100,
-    obstacles:[
-        [460,"double"],[760,"ceiling"],[1090,"triple"],
-        [1450,"pit",100],[1820,"ceiling"],[2150,"double"],
-        [2490,"block"],[2830,"ceiling"],[3170,"triple"],
-        [3540,"pit",100],[3930,"ceiling"],[4260,"double"],
-        [4620,"triple"]
-    ]
+ name:"Scarlet Collapse",difficulty:"EXTREME",speed:7.8,length:6100,
+ obstacles:[
+ [360,"double"],[590,"triple"],[850,"pit",130],[1130,"ceilingDouble"],
+ [1400,"rocketStart"],[1470,"ceilingDouble"],[1660,"ceiling"],
+ [1840,"ceilingDouble"],[2020,"rocketEnd"],[2220,"triple"],
+ [2470,"pit",130],[2730,"rocketStart"],[2800,"ceilingDouble"],
+ [3000,"ceiling"],[3200,"ceilingDouble"],[3400,"rocketEnd"],
+ [3600,"triple"],[3860,"block"],[4090,"rocketStart"],
+ [4160,"ceiling"],[4360,"ceilingDouble"],[4560,"ceiling"],
+ [4760,"rocketEnd"],[4970,"pit",140],[5260,"triple"],
+ [5510,"rocketStart"],[5580,"ceilingDouble"],[5770,"ceilingDouble"],
+ [5950,"rocketEnd"]
+ ],rockets:[[1400,2020],[2730,3400],[4090,4760],[5510,6100]]
 }
 ];
 
-let levelIndex = 0;
-let level;
-let obstacles = [];
-let distance = 0;
-let attempt = 1;
-let mode = "normal";
-let running = false;
-let paused = false;
-let finished = false;
-let animationId = null;
-let checkpoint = 0;
+let levelIndex=0,level,obstacles=[],distance=0,attempt=1;
+let mode="normal",running=false,paused=false,finished=false;
+let animationId=null,checkpoint=0,inputHeld=false;
+let player={y:GROUND-SIZE,vy:0,grounded:true,rotation:0};
+const gravity=.75,jumpPower=-14.5;
 
-let player = {
-    y:GROUND-SIZE,
-    velocityY:0,
-    grounded:true,
-    rotation:0
-};
+let unlocked=Number(localStorage.getItem("crimsonUnlocked")||1);
+unlocked=Math.max(1,Math.min(6,unlocked));
 
-const gravity = 0.75;
-const jumpPower = -14.5;
+function buildMenu(){
+ const list=document.getElementById("levelList");
+ list.innerHTML="";
+ levels.forEach((l,i)=>{
+  const card=document.createElement("div");
+  card.className="level-card"+(i>=unlocked?" locked":"");
+  card.innerHTML=`
+   <div class="level-number">LEVEL 0${i+1}</div>
+   <h3>${l.name}</h3>
+   <p>${i===0?"Learn the basics.":i===1?"Watch the ceiling.":i===2?"Fast and dangerous.":i===3?"Meet the rocket.":i===4?"Cube and rocket chaos.":"The final nightmare."}</p>
+   <div class="difficulty">${l.difficulty}</div>
+   <button ${i>=unlocked?"disabled":""}>${i>=unlocked?"LOCKED":"PLAY"}</button>`;
+  card.querySelector("button").addEventListener("click",()=>chooseLevel(i));
+  list.appendChild(card);
+ });
+}
+buildMenu();
 
-function chooseLevel(index) {
-    levelIndex = index;
-    mode = document.querySelector('input[name="mode"]:checked').value;
-    document.getElementById("menuScreen").style.display = "none";
-    document.getElementById("gameScreen").style.display = "block";
-    startLevel();
+function chooseLevel(i){
+ if(i>=unlocked)return;
+ levelIndex=i;
+ mode=document.querySelector('input[name="mode"]:checked').value;
+ document.getElementById("menuScreen").style.display="none";
+ document.getElementById("gameScreen").style.display="block";
+ startLevel();
 }
 
-function startLevel() {
-    cancelAnimationFrame(animationId);
-
-    level = levels[levelIndex];
-    obstacles = level.obstacles.map(o => ({
-        x:o[0],
-        type:o[1],
-        width:o[2] || 42
-    }));
-
-    distance = 0;
-    checkpoint = 0;
-    attempt = 1;
-    finished = false;
-    paused = false;
-    running = false;
-
-    resetPlayer();
-
-    document.getElementById("levelName").textContent =
-        "LEVEL " + (levelIndex+1) + " — " + level.name;
-    document.getElementById("attemptText").textContent = "Attempt 1";
-    document.getElementById("message").textContent =
-        "Press SPACE, click or tap to start!";
-    document.getElementById("progress").style.width = "0%";
-    document.getElementById("pauseButton").textContent = "Pause";
-    document.getElementById("nextButton").style.display = "none";
-
-    draw();
+function startLevel(){
+ level=levels[levelIndex];
+ obstacles=level.obstacles.map(o=>({x:o[0],type:o[1],width:o[2]||42}));
+ distance=0;attempt=1;checkpoint=0;
+ running=false;paused=false;finished=false;inputHeld=false;
+ resetPlayer();
+ document.getElementById("levelName").textContent=level.name;
+ document.getElementById("attemptText").textContent="Attempt 1";
+ document.getElementById("progress").style.width="0%";
+ document.getElementById("message").textContent="Press SPACE or tap to start!";
+ document.getElementById("pauseButton").textContent="Pause";
+ updateMode();
+ draw();
 }
 
-function resetPlayer() {
-    player.y = GROUND-SIZE;
-    player.velocityY = 0;
-    player.grounded = true;
-    player.rotation = 0;
+function resetPlayer(){
+ player={y:GROUND-SIZE,vy:0,grounded:true,rotation:0};
 }
 
-function startRunning() {
-    if (finished || paused || running) return;
-    running = true;
-    document.getElementById("message").textContent = "";
-    animationId = requestAnimationFrame(gameLoop);
+function rocketActive(){
+ return level.rockets.some(r=>distance+PX>=r[0]&&distance+PX<r[1]);
 }
 
-function jump() {
-    if (document.getElementById("gameScreen").style.display === "none") return;
-    if (finished || paused) return;
-
-    if (!running) startRunning();
-
-    if (player.grounded) {
-        player.velocityY = jumpPower;
-        player.grounded = false;
-    }
+function updateMode(){
+ document.getElementById("modeIndicator").textContent=
+ rocketActive()?"ROCKET MODE — HOLD TO RISE":"CUBE MODE — TAP TO JUMP";
 }
+
+function press(){
+ if(document.getElementById("gameScreen").style.display==="none")return;
+ if(finished||paused)return;
+ if(!running){
+  running=true;
+  document.getElementById("message").textContent="";
+  gameLoop();
+ }
+ if(!inputHeld&&!rocketActive()&&player.grounded){
+  player.vy=jumpPower;
+  player.grounded=false;
+ }
+ inputHeld=true;
+}
+function release(){inputHeld=false}
 
 document.addEventListener("keydown",e=>{
-    if (e.code==="Space" || e.code==="ArrowUp" || e.code==="KeyW") {
-        e.preventDefault();
-        jump();
-    }
+ if(["Space","ArrowUp","KeyW"].includes(e.code)){
+  e.preventDefault();
+  if(!e.repeat)press();
+ }
 });
-
-canvas.addEventListener("pointerdown",e=>{
-    e.preventDefault();
-    jump();
+document.addEventListener("keyup",e=>{
+ if(["Space","ArrowUp","KeyW"].includes(e.code))release();
 });
+window.addEventListener("blur",release);
 
-function isOverPit(worldX) {
-    return obstacles.some(o =>
-        o.type==="pit" &&
-        worldX+SIZE*.7 > o.x &&
-        worldX+SIZE*.3 < o.x+o.width
-    );
+canvas.addEventListener("pointerdown",e=>{e.preventDefault();press()});
+window.addEventListener("pointerup",release);
+window.addEventListener("pointercancel",release);
+
+const jumpButton=document.getElementById("jumpButton");
+jumpButton.addEventListener("pointerdown",e=>{e.preventDefault();press()});
+jumpButton.addEventListener("pointerup",release);
+jumpButton.addEventListener("pointerleave",release);
+jumpButton.addEventListener("pointercancel",release);
+
+function inPit(worldX){
+ return obstacles.some(o=>o.type==="pit"&&
+ worldX+SIZE*.7>o.x&&worldX+SIZE*.3<o.x+o.width);
 }
 
-function gameLoop() {
-    if (!running || paused || finished) return;
+function gameLoop(){
+ if(!running||paused||finished)return;
+ const rocket=rocketActive();
+ distance+=level.speed;
 
-    distance += level.speed;
+ if(rocket){
+  player.vy+=inputHeld?-.85:.65;
+  player.vy=Math.max(-8,Math.min(8,player.vy));
+  player.y+=player.vy;
+  player.grounded=false;
+  player.rotation=Math.max(-.5,Math.min(.5,player.vy*.06));
+ }else{
+  player.vy+=gravity;
+  player.y+=player.vy;
+  player.rotation+=player.grounded?0:.12;
 
-    player.velocityY += gravity;
-    player.y += player.velocityY;
+  if(!inPit(distance+PX+SIZE/2)&&player.y+SIZE>=GROUND){
+   player.y=GROUND-SIZE;
+   player.vy=0;
+   player.grounded=true;
+   player.rotation=Math.round(player.rotation/(Math.PI/2))*(Math.PI/2);
+  }else player.grounded=false;
+ }
 
-    if (!player.grounded) player.rotation += .12;
+ if(player.y>H+50||player.y<-70||collides()){
+  crash();return;
+ }
 
-    const worldX = distance + PLAYER_X;
+ if(mode==="practice"&&distance>=checkpoint+750){
+  checkpoint=Math.min(distance,level.length-100);
+ }
+ document.getElementById("progress").style.width=
+ Math.min(100,distance/level.length*100)+"%";
+ updateMode();
 
-    if (!isOverPit(worldX) && player.y+SIZE >= GROUND) {
-        player.y = GROUND-SIZE;
-        player.velocityY = 0;
-        player.grounded = true;
-        player.rotation =
-            Math.round(player.rotation/(Math.PI/2))*(Math.PI/2);
-    } else {
-        player.grounded = false;
-    }
-
-    if (player.y > HEIGHT+50) {
-        crash();
-        return;
-    }
-
-    if (checkCollision()) {
-        crash();
-        return;
-    }
-
-    if (mode==="practice" && distance >= checkpoint+850) {
-        checkpoint = Math.min(distance,level.length-100);
-    }
-
-    const percent = Math.min(100,distance/level.length*100);
-    document.getElementById("progress").style.width = percent+"%";
-
-    if (distance>=level.length) {
-        win();
-        return;
-    }
-
-    draw();
-    animationId = requestAnimationFrame(gameLoop);
+ if(distance>=level.length){win();return}
+ draw();
+ animationId=requestAnimationFrame(gameLoop);
 }
 
-function checkCollision() {
-    const left = distance+PLAYER_X+5;
-    const right = distance+PLAYER_X+SIZE-5;
-    const top = player.y+5;
-    const bottom = player.y+SIZE-3;
+function collides(){
+ const x=distance+PX;
+ const left=x+5,right=x+SIZE-5,top=player.y+5,bottom=player.y+SIZE-4;
 
-    for (const o of obstacles) {
-        if (o.type==="pit") continue;
+ for(const o of obstacles){
+  if(o.type==="pit"||o.type==="rocketStart"||o.type==="rocketEnd")continue;
+  const ox=o.x;
+  if(right<ox||left>ox+(o.width||42))continue;
 
-        if (o.type==="ceiling") {
-            // Hanging spikes: safe while grounded, dangerous when jumping.
-            const hazardLeft = o.x;
-            const hazardRight = o.x+76;
-            const hazardTop = 100;
-            const hazardBottom = 178;
-
-            if (
-                right>hazardLeft &&
-                left<hazardRight &&
-                bottom>hazardTop &&
-                top<hazardBottom
-            ) return true;
-
-            continue;
-        }
-
-        const width =
-            o.type==="triple" ? 108 :
-            o.type==="double" ? 72 : 42;
-
-        if (right<o.x || left>o.x+width) continue;
-
-        if (o.type==="block") {
-            if (bottom>GROUND-42 && top<GROUND) return true;
-        } else {
-            const count = o.type==="triple" ? 3 :
-                          o.type==="double" ? 2 : 1;
-
-            for (let i=0;i<count;i++) {
-                const sx=o.x+i*36;
-                if (
-                    right>sx+5 &&
-                    left<sx+31 &&
-                    bottom>GROUND-34
-                ) return true;
-            }
-        }
-    }
-    return false;
+  if(o.type==="block"){
+   if(right>ox&&left<ox+42&&bottom>GROUND-42&&top<GROUND)return true;
+  }else if(o.type==="ceiling"||o.type==="ceilingDouble"){
+   const count=o.type==="ceilingDouble"?2:1;
+   for(let i=0;i<count;i++){
+    const sx=ox+i*36;
+    if(right>sx+5&&left<sx+31&&top<35)return true;
+   }
+  }else{
+   const count=o.type==="triple"?3:o.type==="double"?2:1;
+   for(let i=0;i<count;i++){
+    const sx=ox+i*36;
+    if(right>sx+5&&left<sx+31&&bottom>GROUND-34)return true;
+   }
+  }
+ }
+ return false;
 }
 
-function crash() {
-    running = false;
-    attempt++;
-    document.getElementById("attemptText").textContent =
-        "Attempt "+attempt;
-
-    if (mode==="practice") {
-        distance = checkpoint;
-        resetPlayer();
-        document.getElementById("message").textContent =
-            "Checkpoint! Press SPACE or tap to continue.";
-    } else {
-        distance = 0;
-        resetPlayer();
-        document.getElementById("message").textContent =
-            "CRASH! Press SPACE or tap to retry.";
-    }
-
-    document.getElementById("progress").style.width =
-        Math.min(100,distance/level.length*100)+"%";
-
-    draw();
+function crash(){
+ running=false;attempt++;
+ document.getElementById("attemptText").textContent="Attempt "+attempt;
+ if(mode==="practice"){
+  distance=checkpoint;
+  resetPlayer();
+  document.getElementById("message").textContent="Checkpoint! Press to continue.";
+ }else{
+  distance=0;
+  resetPlayer();
+  document.getElementById("message").textContent="CRASH! Press to retry.";
+ }
+ inputHeld=false;
+ updateMode();draw();
 }
 
-function restartLevel() {
-    startLevel();
+function win(){
+ running=false;finished=true;
+ document.getElementById("progress").style.width="100%";
+ if(levelIndex+1>=unlocked&&unlocked<6){
+  unlocked=levelIndex+2;
+  localStorage.setItem("crimsonUnlocked",unlocked);
+ }
+ buildMenu();
+ document.getElementById("message").textContent=
+ "LEVEL COMPLETE! You've conquered "+level.name+"!";
+ draw();
 }
 
-function win() {
-    running = false;
-    finished = true;
-    document.getElementById("progress").style.width = "100%";
-    document.getElementById("message").textContent =
-        "LEVEL COMPLETE! You survived the crimson chaos!";
-    document.getElementById("nextButton").style.display =
-        levelIndex<levels.length-1 ? "inline-block" : "none";
-    draw();
+function restartLevel(){
+ cancelAnimationFrame(animationId);
+ startLevel();
 }
 
-function nextLevel() {
-    if (levelIndex<levels.length-1) {
-        levelIndex++;
-        startLevel();
-    } else {
-        backToMenu();
-    }
+function togglePause(){
+ if(finished||!running)return;
+ paused=!paused;
+ document.getElementById("pauseButton").textContent=paused?"Resume":"Pause";
+ document.getElementById("message").textContent=paused?"Paused":"";
+ if(!paused)gameLoop();
 }
 
-function togglePause() {
-    if (finished) return;
-    if (!running && !paused) return;
-
-    paused = !paused;
-    document.getElementById("pauseButton").textContent =
-        paused ? "Resume" : "Pause";
-
-    if (paused) {
-        document.getElementById("message").textContent = "Paused";
-    } else {
-        document.getElementById("message").textContent = "";
-        animationId = requestAnimationFrame(gameLoop);
-    }
+function backToMenu(){
+ running=false;paused=false;finished=false;inputHeld=false;
+ cancelAnimationFrame(animationId);
+ document.getElementById("gameScreen").style.display="none";
+ document.getElementById("menuScreen").style.display="block";
+ buildMenu();
 }
 
-function backToMenu() {
-    running = false;
-    paused = false;
-    finished = false;
-    cancelAnimationFrame(animationId);
-
-    document.getElementById("gameScreen").style.display = "none";
-    document.getElementById("menuScreen").style.display = "block";
+function drawLily(x,y,s){
+ ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+ ctx.strokeStyle="#ed5878";ctx.lineWidth=2;ctx.globalAlpha=.65;
+ for(let i=0;i<6;i++){
+  ctx.save();ctx.rotate(i*Math.PI/3);
+  ctx.beginPath();ctx.moveTo(0,0);
+  ctx.quadraticCurveTo(18,-28,3,-54);ctx.stroke();
+  ctx.restore();
+ }
+ ctx.restore();ctx.globalAlpha=1;
 }
 
-function drawBackground() {
-    const gradient=ctx.createLinearGradient(0,0,0,HEIGHT);
-    gradient.addColorStop(0,"#25101f");
-    gradient.addColorStop(1,"#10090e");
-    ctx.fillStyle=gradient;
-    ctx.fillRect(0,0,WIDTH,HEIGHT);
+function drawBackground(){
+ const g=ctx.createLinearGradient(0,0,0,H);
+ g.addColorStop(0,"#25101f");g.addColorStop(1,"#10090e");
+ ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
 
-    for(let i=0;i<55;i++) {
-        const x=((i*173-distance*.18)%WIDTH+WIDTH)%WIDTH;
-        const y=(i*79)%250;
-        ctx.fillStyle=i%3===0?"#ffb5c2":"#793047";
-        ctx.globalAlpha=.3+(i%4)*.12;
-        ctx.fillRect(x,y,3,3);
-    }
-    ctx.globalAlpha=1;
+ for(let i=0;i<60;i++){
+  const x=((i*173-distance*.18)%W+W)%W;
+  const y=(i*79)%250;
+  ctx.fillStyle=i%3===0?"#ffb5c2":"#793047";
+  ctx.globalAlpha=.3+(i%4)*.12;
+  ctx.fillRect(x,y,3,3);
+ }
+ ctx.globalAlpha=1;
 
-    // Distant web patterns
-    ctx.strokeStyle="#793047";
-    ctx.globalAlpha=.22;
-    ctx.lineWidth=1;
+ ctx.strokeStyle="#793047";ctx.globalAlpha=.2;
+ for(let i=0;i<6;i++){
+  const x=(i*220-distance*.35)%W;
+  ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+120,150);ctx.stroke();
+ }
+ ctx.globalAlpha=1;
 
-    for(let i=0;i<5;i++) {
-        const x=(i*220-distance*.35)%WIDTH;
-        ctx.beginPath();
-        ctx.moveTo(x,0);
-        ctx.lineTo(x+120,150);
-        ctx.stroke();
-    }
-    ctx.globalAlpha=1;
-
-    // Ground
-    ctx.fillStyle="#321522";
-    ctx.fillRect(0,GROUND,WIDTH,HEIGHT-GROUND);
-    ctx.fillStyle="#ed5878";
-    ctx.fillRect(0,GROUND,WIDTH,3);
-
-    ctx.strokeStyle="#793047";
-    ctx.globalAlpha=.5;
-    for(let x=-((distance*.8)%40);x<WIDTH;x+=40) {
-        ctx.beginPath();
-        ctx.moveTo(x,GROUND+10);
-        ctx.lineTo(x+22,HEIGHT);
-        ctx.stroke();
-    }
-    ctx.globalAlpha=1;
+ ctx.fillStyle="#321522";ctx.fillRect(0,GROUND,W,H-GROUND);
+ ctx.fillStyle="#ed5878";ctx.fillRect(0,GROUND,W,3);
+ ctx.strokeStyle="#793047";ctx.globalAlpha=.5;
+ for(let x=-(distance*.8%40);x<W;x+=40){
+  ctx.beginPath();ctx.moveTo(x,GROUND+10);ctx.lineTo(x+22,H);ctx.stroke();
+ }
+ ctx.globalAlpha=1;
 }
 
-function drawLily(x,y,scale) {
-    ctx.save();
-    ctx.translate(x,y);
-    ctx.scale(scale,scale);
-    ctx.strokeStyle="#ed5878";
-    ctx.lineWidth=2;
-    ctx.globalAlpha=.65;
-
-    for(let i=0;i<6;i++) {
-        ctx.save();
-        ctx.rotate(i*Math.PI/3);
-        ctx.beginPath();
-        ctx.moveTo(0,0);
-        ctx.quadraticCurveTo(18,-28,3,-54);
-        ctx.stroke();
-        ctx.restore();
-    }
-
-    ctx.beginPath();
-    ctx.arc(0,0,4,0,Math.PI*2);
-    ctx.fillStyle="#ffb5c2";
-    ctx.fill();
-
-    ctx.restore();
-    ctx.globalAlpha=1;
+function drawRocketTunnel(){
+ if(!rocketActive())return;
+ ctx.fillStyle="#080509";
+ ctx.fillRect(0,0,W,23);
+ ctx.fillRect(0,GROUND-5,W,5);
+ ctx.strokeStyle="#ed5878";ctx.lineWidth=3;
+ ctx.beginPath();ctx.moveTo(0,25);ctx.lineTo(W,25);
+ ctx.moveTo(0,GROUND-7);ctx.lineTo(W,GROUND-7);
+ ctx.stroke();
 }
 
-function drawObstacles() {
-    for(const o of obstacles) {
-        const x=o.x-distance;
-        if(x<-150 || x>WIDTH+150) continue;
+function drawObstacles(){
+ for(const o of obstacles){
+  const x=o.x-distance;
+  if(x<-150||x>W+150)continue;
 
-        if(o.type==="pit") {
-            ctx.fillStyle="#080509";
-            ctx.fillRect(x,GROUND,o.width,HEIGHT-GROUND);
-            ctx.strokeStyle="#ed5878";
-            ctx.lineWidth=2;
-            ctx.beginPath();
-            ctx.moveTo(x,GROUND);
-            ctx.lineTo(x+o.width,GROUND);
-            ctx.stroke();
-            continue;
-        }
+  if(o.type==="pit"){
+   ctx.fillStyle="#080509";ctx.fillRect(x,GROUND,o.width,H-GROUND);
+   ctx.strokeStyle="#ed5878";ctx.lineWidth=2;
+   ctx.beginPath();ctx.moveTo(x,GROUND);ctx.lineTo(x+o.width,GROUND);ctx.stroke();
+   continue;
+  }
+  if(o.type==="rocketStart"||o.type==="rocketEnd")continue;
 
-        if(o.type==="ceiling") {
-            // Ceiling structure
-            ctx.fillStyle="#321522";
-            ctx.fillRect(x,65,76,8);
-            ctx.strokeStyle="#ed5878";
-            ctx.lineWidth=2;
-            ctx.strokeRect(x,65,76,8);
+  if(o.type==="block"){
+   ctx.fillStyle="#a32648";ctx.fillRect(x,GROUND-42,42,42);
+   ctx.strokeStyle="#ffb5c2";ctx.strokeRect(x,GROUND-42,42,42);
+   continue;
+  }
 
-            // Downward-pointing hanging spikes
-            for(let i=0;i<2;i++) {
-                const sx=x+i*38;
-                ctx.beginPath();
-                ctx.moveTo(sx,73);
-                ctx.lineTo(sx+19,178);
-                ctx.lineTo(sx+38,73);
-                ctx.closePath();
-                ctx.fillStyle="#ed5878";
-                ctx.fill();
-                ctx.strokeStyle="#fff2ed";
-                ctx.stroke();
-            }
-            continue;
-        }
+  if(o.type==="ceiling"||o.type==="ceilingDouble"){
+   const count=o.type==="ceilingDouble"?2:1;
+   for(let i=0;i<count;i++){
+    const sx=x+i*36;
+    ctx.beginPath();ctx.moveTo(sx,0);ctx.lineTo(sx+18,36);ctx.lineTo(sx+36,0);
+    ctx.closePath();ctx.fillStyle="#ed5878";ctx.fill();
+    ctx.strokeStyle="#fff2ed";ctx.stroke();
+   }
+   continue;
+  }
 
-        if(o.type==="block") {
-            ctx.fillStyle="#a32648";
-            ctx.fillRect(x,GROUND-42,42,42);
-            ctx.strokeStyle="#ffb5c2";
-            ctx.lineWidth=2;
-            ctx.strokeRect(x,GROUND-42,42,42);
-            drawLily(x+21,GROUND-21,.22);
-            continue;
-        }
-
-        const count=o.type==="triple"?3:o.type==="double"?2:1;
-
-        for(let i=0;i<count;i++) {
-            const sx=x+i*36;
-            ctx.beginPath();
-            ctx.moveTo(sx,GROUND);
-            ctx.lineTo(sx+18,GROUND-34);
-            ctx.lineTo(sx+36,GROUND);
-            ctx.closePath();
-            ctx.fillStyle="#ed5878";
-            ctx.fill();
-            ctx.strokeStyle="#fff2ed";
-            ctx.lineWidth=1.5;
-            ctx.stroke();
-        }
-    }
+  const count=o.type==="triple"?3:o.type==="double"?2:1;
+  for(let i=0;i<count;i++){
+   const sx=x+i*36;
+   ctx.beginPath();ctx.moveTo(sx,GROUND);
+   ctx.lineTo(sx+18,GROUND-34);ctx.lineTo(sx+36,GROUND);
+   ctx.closePath();ctx.fillStyle="#ed5878";ctx.fill();
+   ctx.strokeStyle="#fff2ed";ctx.stroke();
+  }
+ }
 }
 
-function drawPlayer() {
-    ctx.save();
-    ctx.translate(PLAYER_X+SIZE/2,player.y+SIZE/2);
-    ctx.rotate(player.rotation);
-
-    ctx.shadowColor="#ed5878";
-    ctx.shadowBlur=20;
-    ctx.fillStyle="#ffb5c2";
-    ctx.fillRect(-SIZE/2,-SIZE/2,SIZE,SIZE);
-
-    ctx.shadowBlur=0;
-    ctx.strokeStyle="#a32648";
-    ctx.lineWidth=3;
-    ctx.strokeRect(-SIZE/2,-SIZE/2,SIZE,SIZE);
-
-    ctx.fillStyle="#321522";
-    ctx.fillRect(-10,-5,6,7);
-    ctx.fillRect(4,-5,6,7);
-    ctx.fillRect(-7,8,14,3);
-
-    ctx.restore();
+function drawPlayer(){
+ ctx.save();
+ ctx.translate(PX+SIZE/2,player.y+SIZE/2);
+ ctx.rotate(player.rotation);
+ ctx.shadowColor="#ed5878";ctx.shadowBlur=20;
+ if(rocketActive()){
+  ctx.fillStyle="#ffb5c2";
+  ctx.beginPath();ctx.moveTo(-22,-12);ctx.lineTo(17,-12);
+  ctx.lineTo(25,0);ctx.lineTo(17,12);ctx.lineTo(-22,12);
+  ctx.closePath();ctx.fill();
+  ctx.fillStyle="#ed5878";
+  ctx.beginPath();ctx.moveTo(-22,-6);ctx.lineTo(-33,0);ctx.lineTo(-22,6);ctx.fill();
+  ctx.fillStyle="#fff2ed";
+  ctx.beginPath();ctx.arc(8,0,4,0,Math.PI*2);ctx.fill();
+  if(inputHeld){
+   ctx.fillStyle="#ff9a45";
+   ctx.beginPath();ctx.moveTo(-22,-6);ctx.lineTo(-38,0);ctx.lineTo(-22,6);ctx.fill();
+  }
+ }else{
+  ctx.fillStyle="#ffb5c2";ctx.fillRect(-SIZE/2,-SIZE/2,SIZE,SIZE);
+  ctx.strokeStyle="#a32648";ctx.lineWidth=3;
+  ctx.strokeRect(-SIZE/2,-SIZE/2,SIZE,SIZE);
+  ctx.shadowBlur=0;ctx.fillStyle="#321522";
+  ctx.fillRect(-9,-5,6,7);ctx.fillRect(4,-5,6,7);
+  ctx.fillRect(-7,8,14,3);
+ }
+ ctx.restore();
 }
 
-function draw() {
-    drawBackground();
-    drawObstacles();
-    drawLily(720,100,.65);
-    drawLily(500,210,.3);
-    drawPlayer();
+function draw(){
+ drawBackground();
+ drawRocketTunnel();
+ drawObstacles();
+ drawLily(720,100,.65);
+ drawPlayer();
 
-    if(finished) {
-        ctx.fillStyle="#10090ecc";
-        ctx.fillRect(0,0,WIDTH,HEIGHT);
-        ctx.fillStyle="#ffb5c2";
-        ctx.textAlign="center";
-        ctx.font="bold 42px DM Sans";
-        ctx.fillText("LEVEL COMPLETE!",WIDTH/2,180);
-        ctx.font="18px DM Sans";
-        ctx.fillText(level.name,WIDTH/2,220);
-    }
+ if(finished){
+  ctx.fillStyle="#10090edd";ctx.fillRect(0,0,W,H);
+  ctx.fillStyle="#ffb5c2";ctx.textAlign="center";
+  ctx.font="bold 42px DM Sans";
+  ctx.fillText("LEVEL COMPLETE!",W/2,180);
+  ctx.font="18px DM Sans";
+  ctx.fillText(level.name,W/2,220);
+ }
 }
-
 draw();
 </script>
 </body>
